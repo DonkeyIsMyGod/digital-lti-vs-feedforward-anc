@@ -1,0 +1,32 @@
+name: FPGA RTL Simulation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  fpga-rtl-sim:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fpga
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Verify fixed-point model and golden vectors
+        run: python3 sim/verify_fixed_point.py
+
+      - name: Compile and run Verilog-2001 simulation
+        run: |
+          iverilog -g2005 -Wall -o sim/tb_dsp_core.vvp rtl/*.v sim/tb_dsp_core.v
+          vvp sim/tb_dsp_core.vvp | tee sim/sim.log
+          grep -q "ALL_FPGA_TESTS_PASSED" sim/sim.log
+          ! grep -q "FAIL" sim/sim.log

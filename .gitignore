@@ -3,3 +3,9 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+fpga/vivado/out/
+*.vvp
+*.vcd
+*.jou
+*.log
+xsim.dir/

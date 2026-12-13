@@ -30,3 +30,8 @@ jobs:
           vvp sim/tb_dsp_core.vvp | tee sim/sim.log
           grep -q "ALL_FPGA_TESTS_PASSED" sim/sim.log
           ! grep -q "FAIL" sim/sim.log
+
+      - name: Check microphone clock, DDS response and ANC history
+        run: |
+          iverilog -g2005 -Wall -s tb_signal_chain -o sim/tb_signal_chain.vvp rtl/*.v sim/tb_signal_chain.v
+          vvp sim/tb_signal_chain.vvp

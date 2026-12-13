@@ -7,19 +7,19 @@
 <style>
   :root {
     /* Surfaces & borders */
-    --bg: #f4f6f9;
+    --bg: #eff3f9;
     --surface: #ffffff;
     --subtle: #f7f9fb;
     --surface-tint: #eef4fb;
     --border: #dde5ed;
     --border-strong: #b6c5d4;
-    --control-border: #6e8397;
+    --control-border: #bdcadc;
 
     /* Ink & semantic accents (WCAG AA >= 4.5:1 on white and subtle) */
     --text: #0f2233;
     --text-secondary: #334a5e;
     --muted: #4b6073;
-    --blue: #1e56a0;
+    --blue: #2055cc;
     --blue-hover: #174582;
     --teal: #0b6e78;
     --purple: #6b35c4;
@@ -50,7 +50,7 @@
     --gutter: clamp(12px, 2.5vw, 32px);
     --panel-pad: clamp(14px, 1.6vw, 24px);
     --shadow-btn: 0 1px 0 rgba(15, 34, 51, 0.04);
-    --shadow-stage: 0 1px 2px rgba(15, 34, 51, 0.04), 0 8px 24px -16px rgba(15, 34, 51, 0.12);
+    --shadow-stage: 0 2px 4px #152c5005, 0 8px 24px -12px #152c501c;
   }
 
   * { box-sizing: border-box; }
@@ -91,34 +91,6 @@
     font-variant-numeric: tabular-nums;
   }
   .muted-sm { color: var(--muted); font-size: var(--fs-sm); font-weight: 500; }
-
-  /* Header */
-  header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-  }
-  .header-in, .wrap {
-    max-width: 1400px;
-    margin-inline: auto;
-    padding-inline: var(--gutter);
-  }
-  .header-in, .header-right {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--s2) 14px;
-  }
-  .header-in { justify-content: space-between; padding-block: 10px; }
-  .brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-width: 0; }
-  header h1 {
-    margin: 0;
-    font-size: var(--fs-md);
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.3;
-  }
-  .model-tag, .byline { font-size: var(--fs-sm); color: var(--muted); }
-  .wrap { padding-block: 14px 40px; }
 
   /* Buttons */
   .btn, .case-tab, .step-btn, .audio-btn {
@@ -167,62 +139,6 @@
   .btn.stop { color: var(--red); border-color: var(--red); background: var(--surface); }
   .btn.stop:hover:not(:disabled) { border-color: #8f1b38; background: #fff0f4; }
 
-  /* Case navigation & scoped variation chips */
-  .case-nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--s2) var(--s3);
-    margin-bottom: var(--s2);
-  }
-  .case-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s2);
-    flex: 1 1 560px;
-    min-width: 0;
-  }
-  .case-tab {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-    text-align: left;
-    padding: 8px 12px;
-    border-color: var(--control-border);
-  }
-  .step-idx {
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--subtle);
-    border: 1px solid var(--control-border);
-    color: var(--text-secondary);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-  .tab-sub {
-    display: block;
-    margin-top: 1px;
-    color: var(--muted);
-    font-size: var(--fs-xs);
-    font-weight: 500;
-  }
-  .case-tab.active {
-    background: var(--text);
-    border-color: var(--text);
-    color: #fff;
-    box-shadow: none;
-  }
-  .case-tab.active:hover { background: #19344c; border-color: #19344c; color: #fff; }
-  .case-tab.active .step-idx { background: rgba(255, 255, 255, 0.16); border-color: transparent; color: #fff; }
-  .case-tab.active .tab-sub { color: #d3e2ef; }
-  .case-nav-right { margin-inline-start: auto; }
-
   .variation-row {
     align-items: center;
     margin: 0 0 var(--s3);
@@ -249,37 +165,6 @@
     background: var(--accent-soft);
   }
 
-  /* Main guided stage (2x2 paired semantic grid) */
-  .stage {
-    display: grid;
-    grid-template-columns: minmax(340px, 390px) minmax(0, 1fr);
-    gap: 0 clamp(18px, 2.2vw, 28px);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: var(--panel-pad);
-    box-shadow: var(--shadow-stage);
-    align-items: start;
-  }
-  .stage-intro, .stage-primary { padding-bottom: var(--s4); }
-  .stage-controls { padding-top: var(--s4); border-top: 1px solid var(--border); }
-  .stage-controls > .stage-tuner:first-child { padding-top: 0; border-top: 0; }
-  .stage-q {
-    margin: 0;
-    font-size: var(--fs-xl);
-    font-weight: 750;
-    letter-spacing: -0.025em;
-    line-height: 1.18;
-    text-wrap: balance;
-  }
-  .stage-sub {
-    margin: 6px 0 0;
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    line-height: 1.45;
-  }
-
-  /* Flattened rail sections: hairline dividers + eyebrow cadence (no boxes inside boxes) */
   .listen-box, .stage-tuner, .math-drawer, .predict-card {
     padding: var(--s3) 0 0;
     border: 0;
@@ -550,8 +435,7 @@
     margin-top: 8px;
   }
 
-  /* Tuner & headline stat */
-  .stage-tuner { padding-top: var(--s3); }
+  /* Filter and delay controls */
   .row {
     display: flex;
     flex-wrap: wrap;
@@ -622,36 +506,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .hero-stat {
-    --result-color: var(--green);
-    border: 1px solid #cce6db;
-    border-inline-start: 4px solid var(--result-color);
-    border-radius: var(--radius-md);
-    background: #f1faf6;
-    padding: 10px 14px;
-  }
-  .hero-stat[data-status="info"] {
-    --result-color: var(--amber);
-    border-color: #ebd9be;
-    background: #fdf8ee;
-  }
-  .hero-stat[data-status="warn"] {
-    --result-color: var(--red);
-    border-color: #efc9d3;
-    background: #fff3f6;
-  }
-  .hero-stat-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 9px; }
-  .hero-val {
-    font-size: 1.75rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    color: var(--result-color);
-    font-variant-numeric: tabular-nums;
-  }
-  .hero-unit { font-weight: 650; font-size: 0.9rem; color: var(--text); }
-  .hero-sub { margin-top: 4px; color: var(--text-secondary); font-size: var(--fs-sm); line-height: 1.4; }
-
   /* Disclosures */
   .math-drawer { padding-block: 4px 0; }
   :is(.math-drawer, .workbench-details) > summary {
@@ -689,10 +543,6 @@
   .notch-settling:empty { display: none; }
 
   /* Right column: Primary Figure & System Lens */
-  .stage-primary, #inspectorSection {
-    border-inline-start: 1px solid var(--border);
-    padding-inline-start: clamp(16px, 2vw, 26px);
-  }
   .plot-head { display: grid; gap: var(--s2); min-width: 0; max-width: 100%; }
   .plot-title-row {
     display: flex;
@@ -1101,69 +951,22 @@
   .metric .v { margin: 3px 0; font-size: 1.15rem; font-weight: 750; font-variant-numeric: tabular-nums; }
 
   @media (max-width: 1019px) {
-    .stage { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
-    .stage-intro, .stage-primary { padding-bottom: 0; }
-    .stage-controls { padding-top: var(--s4); border-top: 1px solid var(--border); }
-    .stage-primary, #inspectorSection {
-      border-inline-start: 0;
-      border-top: 1px solid var(--border);
-      padding: var(--s4) 0 0;
-    }
     .wb-grid { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 640px) {
-    .case-tabs {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scroll-snap-type: x proximity;
-      -webkit-overflow-scrolling: touch;
-      gap: 6px;
-      padding: 4px 16px 4px 4px;
-      flex: 1 1 100%;
-      scrollbar-width: thin;
-      -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 18px), transparent 100%);
-      mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 18px), transparent 100%);
-    }
-    .case-tab {
-      flex: 0 0 auto;
-      min-width: 138px;
-      scroll-snap-align: start;
-      padding: 7px 10px;
-      gap: 8px;
-      font-size: var(--fs-sm);
-    }
-    .case-nav-right { width: 100%; display: flex; justify-content: flex-end; }
     .predict-opts { grid-template-columns: minmax(0, 1fr); }
     #delayJumps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #zeroPhasePanel > div[aria-label="Interior NRMSE metrics"] { grid-template-columns: minmax(0, 1fr); }
     .wb-summary-desc { margin-inline-start: 0; }
     .wb-presets { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (max-width: 480px) {
-    .listen-head .lab-source-select { flex: 1 1 100%; width: 100%; }
-  }
   @media (max-width: 420px) {
-    .ab-stack { grid-template-columns: minmax(0, 1fr); }
     .metrics { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; }
   }
-/* === P1 LAYOUT === */
-  [hidden] { display: none !important; }
-  .stage { grid-template-columns: minmax(340px, 390px) minmax(0, 1fr); }
-  .stage > * { min-width: 0; }
-  .stage-intro, .stage-controls { display: grid; gap: var(--s3); align-content: start; }
-  .stage-primary { display: grid; min-width: 0; gap: var(--s2); align-content: start; }
-  .variation-row { display: flex; flex-wrap: wrap; gap: 6px; }
-  .listen-head { flex-wrap: wrap; }
-  .listen-head .lab-source-select { width: auto; min-width: 0; flex: 1 1 150px; margin: 0; max-width: 100%; }
-  .ab-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ab-stack .audio-btn { min-width: 0; grid-template-columns: 22px minmax(0, 1fr); }
-  .ab-stack .play-badge { grid-column: 2; justify-self: start; }
-  .ab-stack .audio-btn-left { min-width: 0; flex: 1 1 85px; }
   .transport-seek-wrap { display: grid; grid-template-columns: 44px minmax(35px, 1fr) auto; gap: 8px; }
   #playPauseBtn { width: 44px; height: 44px; padding: 0; }
   .transport-row { display: flex; flex-wrap: nowrap; gap: 8px; }
@@ -1191,13 +994,6 @@
     #ltiEqBox { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #ltiEqBox h4, #ltiEqBox .stability-pill { grid-column: 1 / -1; }
   }
-  @media (min-width: 1020px) and (max-width: 1179px) {
-    .stage { grid-template-columns: minmax(300px, 330px) minmax(0, 1fr); }
-  }
-  @media (max-width: 1019px) {
-    .stage { grid-template-columns: minmax(0, 1fr); }
-    .wb-grid { grid-template-columns: minmax(0, 1fr); }
-  }
   @media (max-width: 640px) {
     .plot-head .seg, #analysisView {
       flex-wrap: nowrap;
@@ -1212,16 +1008,8 @@
       flex: 0 0 auto;
     }
   }
-  @media (max-width: 480px) {
-    .listen-head .lab-source-select { flex: 1 1 100%; width: 100%; }
-  }
   @media (max-width: 420px) {
-    .ab-stack { grid-template-columns: minmax(0, 1fr); }
     .wb-grid .metrics { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 380px) {
-    .transport-seek-wrap { grid-template-columns: 44px minmax(0, 1fr); }
-    #transportTime { grid-column: 2; justify-self: end; margin-top: -6px; }
   }
   @media (forced-colors: active) {
     :is(button, input, select, summary, a, #inspectorSection):focus-visible,
@@ -1258,137 +1046,238 @@
       box-shadow: none;
     }
   }
-  /* Live demo & presenter framing: always-clear A/B indicator, zero-scroll 1080p layout */
-  .presenter-keys {
-    display: block;
-    margin: 5px 0 0;
-    font-size: 0.74rem;
-    color: var(--muted);
+  /* Presentation shell */
+  :root {
+    --ink: #112344;
+    --panel-space: clamp(16px, 1.65vw, 26px);
+    --panel-gap: clamp(14px, 1.5vw, 24px);
   }
-  .presenter-keys kbd {
-    display: inline-block;
-    padding: 0 5px;
-    border: 1px solid var(--control-border);
-    border-radius: 4px;
-    background: var(--subtle);
-    color: var(--text);
-    font: 700 0.7rem ui-monospace, SFMono-Regular, Consolas, monospace;
-  }
-  :is(.audio-btn, .track-btn).is-playing {
-    background: #059669;
-    border-color: #047857;
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.28);
-  }
-  :is(.audio-btn, .track-btn).is-playing .key,
-  :is(.audio-btn, .track-btn).is-playing .track-num {
-    background: rgba(255, 255, 255, 0.22);
-    border-color: rgba(255, 255, 255, 0.45);
-    color: #ffffff;
-  }
-  :is(.audio-btn, .track-btn).is-playing .play-badge {
-    background: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
-  }
-  :is(.audio-btn, .track-btn).is-playing .sig-dot {
-    box-shadow: 0 0 0 2px #ffffff;
-  }
-  .stage-controls #heroStat { order: -1; }
-  .live-play-pill {
-    display: inline-flex;
+  header { background: #101e39; color: white; }
+  .header-in, .wrap { max-width: 1520px; padding-inline: var(--gutter); margin: auto; }
+  .header-in, .header-right, .brand, .signal-mark, .modes, .case-tab, .presenter-footer, .presenter-keys {
+    display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 4px 11px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--subtle);
-    color: var(--muted);
-    font-size: 0.78rem;
-    font-weight: 700;
-    white-space: nowrap;
+    gap: 14px;
   }
-  .live-play-pill.is-live {
-    background: #059669;
-    border-color: #047857;
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
-  }
-  #presenterModeBtn.active {
-    background: var(--blue);
-    border-color: var(--blue);
-    color: #fff;
-    box-shadow: none;
-  }
-  #presenterModeBtn.active:hover { background: var(--blue-hover); border-color: var(--blue-hover); color: #fff; }
-  body.presenter-mode header { padding: 0; }
-  body.presenter-mode .header-in { max-width: 1480px; padding: 6px 16px; }
-  body.presenter-mode .brand h1 { font-size: 1rem; }
-  body.presenter-mode .model-tag { display: none; }
-  body.presenter-mode .wrap { max-width: 1480px; padding: 8px 16px 16px; }
-  body.presenter-mode .case-nav { margin-bottom: 6px; gap: 8px; }
-  body.presenter-mode .case-tab { padding: 6px 12px; min-height: 42px; }
-  body.presenter-mode .case-nav-right .btn { min-height: 42px; padding: 6px 12px; }
-  body.presenter-mode .variation-row { margin-bottom: 8px; gap: 5px; }
-  body.presenter-mode .variation-row .btn { min-height: 32px; padding: 3px 10px; }
-  body.presenter-mode .stage {
-    padding: 12px 16px;
-    gap: 0 18px;
-    grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
-  }
-  body.presenter-mode .stage-intro { gap: 8px; padding-bottom: 10px; }
-  body.presenter-mode .stage-primary { gap: 6px; padding-bottom: 10px; padding-inline-start: 18px; }
-  body.presenter-mode .stage-controls { gap: 8px; padding-top: 10px; }
-  body.presenter-mode #inspectorSection { gap: 6px; padding: 10px 0 0 18px; }
-  body.presenter-mode .stage-q { font-size: 1.18rem; line-height: 1.16; }
-  body.presenter-mode .stage-sub { margin-top: 3px; font-size: 0.82rem; line-height: 1.32; }
-  body.presenter-mode .probe-bar,
-  body.presenter-mode #heroReportRef { display: none !important; }
-  body.presenter-mode .listen-box { padding-top: 8px; }
-  body.presenter-mode .listen-head { margin-bottom: 6px; }
-  body.presenter-mode .listen-head .lab-source-select { min-height: 32px; padding: 3px 8px; }
-  body.presenter-mode .ab-stack .audio-btn { padding: 8px 11px; min-height: 46px; }
-  body.presenter-mode .transport-bar { margin-top: 6px; padding: 5px 8px; gap: 3px; }
-  body.presenter-mode #playPauseBtn { width: 34px; height: 34px; min-height: 34px; }
-  body.presenter-mode .transport-seek-wrap { grid-template-columns: 34px minmax(35px, 1fr) auto; gap: 6px; }
-  body.presenter-mode .transport-row .btn,
-  body.presenter-mode .loop-control { min-height: 32px; min-width: 34px; padding: 3px 8px; }
-  body.presenter-mode .listen-cue { margin-top: 4px; font-size: 0.8rem; line-height: 1.32; }
-  body.presenter-mode .stage-controls #heroStat { order: -1; padding: 10px 12px; }
-  body.presenter-mode .hero-val { font-size: 2.05rem; }
-  body.presenter-mode .hero-sub { margin-top: 2px; font-size: 0.8rem; line-height: 1.32; }
-  body.presenter-mode .stage-tuner { padding-top: 8px; border-top: 1px solid var(--border); }
-  body.presenter-mode .stage-controls > .stage-tuner:first-child { padding-top: 8px; border-top: 1px solid var(--border); }
-  body.presenter-mode .step-grid { gap: 5px; margin: 4px 0; }
-  body.presenter-mode .step-btn { padding: 5px 6px; min-height: 40px; font-size: 0.8rem; }
-  body.presenter-mode .step-btn span { font-size: 0.68rem; }
-  body.presenter-mode .tuner-note { margin-top: 2px; font-size: 0.76rem; }
-  body.presenter-mode .math-drawer { padding-block: 4px 0; }
-  body.presenter-mode .plot-head { gap: 4px; }
-  body.presenter-mode .seg button { min-height: 32px; padding: 4px 9px; font-size: 0.78rem; }
-  body.presenter-mode #bodeAxisToggle button { min-height: 30px; padding: 3px 9px; }
-  body.presenter-mode .legend { gap: 4px 12px; font-size: 0.74rem; }
-  body.presenter-mode .hero-caption,
-  body.presenter-mode .bench-caption { margin: 0; font-size: 0.78rem; line-height: 1.32; }
-  body.presenter-mode .probe-bar { padding: 5px 8px; gap: 4px; }
-  body.presenter-mode .probe-snap { min-height: 28px; padding: 2px 8px; font-size: 0.72rem; }
-  body.presenter-mode input[type="number"] { min-height: 30px; padding: 2px 6px; width: 68px; }
-  body.presenter-mode .probe-chip { padding: 2px 7px; font-size: 0.72rem; }
-  body.presenter-mode .inspector-grid { gap: 10px; }
-  body.presenter-mode .eq-box { padding: 8px 10px; gap: 5px; font-size: 0.76rem; line-height: 1.35; }
-  body.presenter-mode .eq-line { padding: 4px 6px; font-size: 0.72rem; }
-  body.presenter-mode .workbench { margin-top: 10px; }
-  body.presenter-mode .workbench-details > summary { padding: 9px 14px; }
+  .header-in { justify-content: space-between; padding-block: 14px; }
+  h1 { font-size: clamp(1.05rem, 1.4vw, 1.32rem); margin: 0; line-height: 1.26; letter-spacing: -.02em; }
+  .byline { font-size: .8rem; color: #bbcce5; }
+  .signal-mark { gap: 3px; height: 40px; }
+  .signal-mark i { width: 4px; background: #65e3cd; height: 22%; border-radius: 4px; }
+  .signal-mark i:nth-child(2), .signal-mark i:nth-child(6) { height: 44%; }
+  .signal-mark i:nth-child(3) { height: 93%; }
+  .signal-mark i:nth-child(4) { height: 58%; }
+  .signal-mark i:nth-child(5) { height: 78%; }
+  .modes, #fullScreen { border-radius: 10px; border: 1px solid #3b4c69; background: #1a2b48; }
+  .modes { padding: 3px; gap: 2px; }
+  header button { color: #d6e4fa; background: none; border: 0; padding: 5px 16px; min-height: 34px; cursor: pointer; white-space: nowrap; border-radius: 7px; font-size: .87rem; font-weight: 600; }
+  header button:focus-visible { outline-color: #65e3cd; }
+  header button:hover, #fullScreen:hover { background: #304569; }
+  .modes [aria-pressed="true"] { background: white; color: var(--ink); }
+  #fullScreen { display: grid; place-items: center; padding: 0; width: 42px; height: 42px; }
+  #fullScreen span { width: 17px; height: 17px; border: 2px solid currentColor; border-radius: 3px; clip-path: polygon(0 0, 35% 0, 35% 35%, 65% 35%, 65% 0, 100% 0, 100% 35%, 65% 35%, 65% 65%, 100% 65%, 100% 100%, 65% 100%, 65% 65%, 35% 65%, 35% 100%, 0 100%, 0 65%, 35% 65%, 35% 35%, 0 35%); }
+  .wrap { padding-block: var(--panel-gap); }
+  .case-tabs, .stage { display: grid; gap: var(--panel-gap); }
+  .case-tabs { grid-template-columns: repeat(3, minmax(0,1fr)); margin-bottom: var(--panel-gap); }
+  .case-tab { background: transparent; border-color: transparent; border-radius: 12px; padding: 10px 16px; text-align: left; font-size: 1.02rem; box-shadow: none; color: var(--text-secondary); }
+  .step-idx { display: grid; place-items: center; width: 33px; height: 33px; flex-shrink: 0; background: #dfe6f1; color: #415676; font-size: .92rem; font-weight: 700; border-radius: 50%; }
+  .tab-sub { display: block; color: var(--muted); font-weight: 450; font-size: .82rem; margin-top: 2px; }
+  .case-tab:hover:not(:disabled) { border-color: #cad7e9; background: #e7eef9; }
+  .case-tab.active, .case-tab.active:hover:not(:disabled) { color: var(--blue); background: white; border-color: #c7d6ee; box-shadow: var(--shadow-stage); }
+  .case-tab.active .step-idx { background: var(--blue); color: white; }
+  .variation-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .stage { grid-template-columns: clamp(380px, 34vw, 482px) minmax(0, 1fr); align-items: stretch; }
+  .stage > * { min-width: 0; background: white; padding: var(--panel-space); border-radius: 18px; border: 1px solid var(--border); box-shadow: var(--shadow-stage); }
+  #inspectorSection { grid-column: 1 / -1; padding: var(--panel-space); }
+  .presenter-mode :is(.variation-row, #inspectorSection, #workbench, .probe-bar, #heroReportRef, .math-preview, #delayPrompt, .stage-sub) { display: none; }
+  .control-panel { display: flex; flex-direction: column; gap: 16px; }
+  .stage-q { margin: 0; font-size: clamp(1.35rem, 1.8vw, 1.75rem); color: var(--ink); letter-spacing: -.035em; line-height: 1.17; text-wrap: balance; }
+  .stage-sub { margin: 6px 0 0; font-size: .91rem; color: var(--text-secondary); }
+  .listen-box { border: 0; padding: 0; margin-top: 16px; }
+  .listen-head-title { letter-spacing: .025em; }
+  .listen-head .lab-source-select { width: auto; max-width: 56%; padding: 4px 9px; min-height: 34px; margin: 0; font-size: .82rem; background: white; }
+  .ab-stack { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .ab-stack .audio-btn { grid-template-columns: 1fr auto; gap: 6px; min-height: 80px; padding: 12px 14px; background: #f8fafd; border-radius: 12px; }
+  .ab-stack .audio-btn-left { grid-column: 1 / -1; }
+  .ab-stack .btn-lbl { font-size: .92rem; }
+  .ab-stack .key { background: var(--ink); color: white; border: 0; font: 700 .9rem system-ui; width: 26px; height: 26px; border-radius: 7px; }
+  .ab-stack .play-badge { display: block; grid-row: 1; grid-column: 2; background: transparent; padding: 0; color: var(--text-secondary); font-size: 0; }
+  .ab-stack .play-badge::before { display: block; width: 13px; height: 15px; border-radius: 1px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .ab-stack .audio-btn.is-playing, .track-btn.is-playing, .track-btn.is-playing:hover:not(:disabled) { background: #056956; border-color: #056956; color: white; }
+  .audio-btn.is-playing .key { background: white; color: #056956; }
+  .audio-btn.is-playing .play-badge { color: white; font-size: .76rem; }
+  .audio-btn.is-playing .play-badge::before { display: none; }
+  .audio-btn.is-playing .sig-dot { box-shadow: 0 0 0 1px white; }
+  .transport-bar { padding: 4px 0 0; margin-top: 6px; background: none; border: 0; gap: 6px; }
+  .transport-seek-wrap { grid-template-columns: 36px minmax(32px, 1fr) auto; gap: 10px; }
+  #playPauseBtn { width: 36px; height: 36px; min-height: 36px; border-radius: 50%; font-size: .8rem; }
+  #stopBtn, .loop-control { min-width: 36px; min-height: 34px; padding: 4px 10px; }
+  #stopBtn { border-color: var(--control-border); color: var(--text-secondary); }
+  .loop-control:has(input:checked) { border-color: #c3d6fa; background: #eef4ff; }
+  .transport-vol-wrap { margin-left: 10px; gap: 9px; }
+  #masterVolVal { min-width: 4ch; text-align: right; }
+  .listen-cue { color: var(--text-secondary); margin-top: 12px; font-size: .92rem; line-height: 1.45; }
+  .stage-controls { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; align-content: space-around; flex: 1 0 auto; }
+  .stage-intro { display: grid; grid-template-columns: minmax(0,1fr); align-content: space-around; flex: 1 0 auto; }
+  .stage-intro, .stage-controls { min-width: 0; }
+  .lab-jump { margin-left: auto; }
+  .stage-tuner { padding-top: 16px; }
+  .stage-tuner .row { align-items: center; font-size: .91rem; color: var(--ink); font-weight: 650; }
+  .val-pill { padding: 3px 9px; font: 650 .86rem system-ui; font-variant-numeric: tabular-nums; color: var(--blue); background: #edf3ff; border: 0; border-radius: 6px; }
+  .step-grid { gap: 8px; margin: 7px 0 0; }
+  .step-btn { border-radius: 9px; background: white; font-size: .89rem; padding: 8px 3px; }
+  .step-btn.next-hint:not(.active) { background: #edf4ff; border-color: #8caff1; }
+  .step-btn.active:hover:not(:disabled) { background: var(--blue-hover); }
+  .step-btn.warn-active:hover:not(:disabled) { background: #8f1b38; }
+  .stage-tuner input[type="range"] { margin: 2px 0 6px; }
+  .math-drawer { padding-top: 8px; }
+  .math-drawer summary { color: var(--blue); min-height: 34px; }
+  .math-preview { font-size: .8rem; }
   @media (pointer: fine) {
-    body.presenter-mode input[type="range"] { height: 26px; }
+    input[type="range"] { height: 30px; }
+    .transport-bar input[type="range"] { height: 24px; }
+  }
+  /* Result and figure */
+  .stage-primary { display: grid; grid-template-columns: minmax(0,1fr); align-content: start; gap: 14px; }
+  .hero-stat {
+    --result: #72ebce;
+    display: flex;
+    align-items: center;
+    gap: var(--panel-space);
+    margin: calc(-1 * var(--panel-space)) calc(-1 * var(--panel-space)) 2px;
+    padding: 20px var(--panel-space);
+    background: #162c50;
+    border-radius: 17px 17px 0 0;
+    color: white;
+  }
+  .hero-stat[data-status="warn"] { --result: #ffb49f; }
+  .hero-stat[data-status="info"] { --result: #ffda8e; }
+  .hero-stat-main { flex-shrink: 0; max-width: 50%; display: grid; gap: 3px; }
+  .hero-val { color: var(--result); font: 700 clamp(2rem, 3.1vw, 3rem)/1.06 system-ui; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+  .hero-unit { font-weight: 600; font-size: .94rem; }
+  .hero-sub { text-wrap: balance; padding-left: var(--panel-space); border-left: 1px solid #466080; color: #e0eaf9; font-size: clamp(.91rem, 1.1vw, 1.06rem); line-height: 1.45; }
+  .plot-head { gap: 12px; }
+  .plot-title { font-size: 1.16rem; color: var(--ink); }
+  .seg { background: #eff3f9; border-color: transparent; }
+  .seg button { min-height: 36px; font-size: .84rem; padding: 5px 8px; }
+  .seg button.active { border-color: #d9e3f0; box-shadow: 0 1px 4px #152c5015; }
+  .live-play-pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 20px; color: var(--muted); background: #f1f4f9; font-weight: 600; font-size: .83rem; }
+  .live-play-pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #778ca4; }
+  .live-play-pill.is-live { background: #def8f0; color: #05634f; }
+  .live-play-pill.is-live::before { background: #008568; }
+  #heroLegend { margin: 0; gap: 6px 20px; font-size: .86rem; }
+  #cHero { box-shadow: none; }
+  .hero-caption { margin: 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: .88rem; }
+  .presenter-footer { margin-top: var(--panel-gap); color: var(--muted); font-size: .85rem; }
+  .presenter-keys { gap: 20px; }
+  .presenter-keys kbd { padding: 2px 6px; border-radius: 5px; border: 1px solid #ccd6e4; background: #fff; color: var(--text-secondary); font: 600 .8rem system-ui; }
+  .playback-info { margin-left: auto; }
+  .btn.next-case { background: var(--blue); color: white; border-color: var(--blue); padding-inline: 18px; }
+  .btn.next-case:hover:not(:disabled) { color: white; background: var(--blue-hover); }
+  @media (min-width: 1020px) {
+    .presenter-mode { display: flex; flex-direction: column; min-height: min(100dvh, 1100px); }
+    .presenter-mode .wrap { display: flex; flex-direction: column; width: 100%; flex: 1; }
+    .presenter-mode .stage { flex: 1; }
+    .presenter-mode .stage-primary { display: flex; flex-direction: column; }
+    .presenter-mode .chart-area { flex: 1; min-height: 230px; position: relative; }
+    .presenter-mode #cHero { position: absolute; inset: 0; }
+  }
+  @media (min-width: 1020px) and (min-height: 851px) {
+    .listen-cue { background: var(--subtle); padding: 12px 14px; border-radius: 10px; }
+    .stage-intro { flex-grow: .55; }
+  }
+  @media (min-width: 1020px) and (min-height: 851px) and (max-height: 980px) {
+    :root { --panel-space: 18px; --panel-gap: 16px; }
+    .header-in { padding-block: 10px; }
+    .stage-q { font-size: 1.4rem; }
+    .stage-controls, .control-panel { gap: 12px; }
+    .listen-cue { padding: 6px 10px; font-size: .88rem; }
+    .ab-stack .audio-btn { min-height: 70px; padding: 9px 12px; }
+    .stage-tuner { padding-top: 10px; }
+    .step-btn { padding-block: 6px; }
+  }
+  @media (min-width: 1020px) and (max-height: 850px) {
+    :root { --panel-space: 16px; --panel-gap: 12px; --gutter: 20px; }
+    .header-in { padding-block: 8px; }
+    .case-tab { padding: 6px 14px; font-size: .96rem; }
+    .stage-q { font-size: 1.36rem; }
+    .control-panel, .stage-controls, .stage-primary, .plot-head { gap: 9px; }
+    .listen-box, .listen-cue { margin-top: 8px; }
+    .listen-head { margin-bottom: 6px; }
+    .ab-stack .audio-btn { padding: 8px 11px; min-height: 66px; gap: 4px; }
+    .ab-stack .btn-lbl, .listen-cue, .stage-tuner .row { font-size: .86rem; }
+    .transport-bar { gap: 3px; margin-top: 3px; }
+    .stage-tuner, .hero-caption { padding-top: 9px; }
+    .stage-tuner input[type="range"] { height: 26px; margin: 0 0 3px; }
+    .step-grid { margin-top: 4px; gap: 6px; }
+    .step-btn { font-size: .83rem; padding-block: 5px; }
+    .math-drawer { padding-top: 3px; }
+    .hero-stat { padding-block: 13px; }
+    .hero-val { font-size: 2.2rem; }
+    .seg button { min-height: 32px; }
+    .btn.next-case { min-height: 39px; }
+  }
+  @media (min-width: 1020px) and (max-height: 750px) {
+    :root { --panel-gap: 9px; --panel-space: 14px; }
+    .control-panel, .stage-controls { gap: 6px; }
+    .header-in { padding-block: 6px; }
+    .case-tab { padding-block: 5px; }
+    .stage-q { font-size: 1.26rem; }
+    .btn.next-case { min-height: 36px; }
+    .stage-tuner .row { margin-bottom: 0; }
   }
   @media (max-width: 1019px) {
-    body.presenter-mode .stage { grid-template-columns: minmax(0, 1fr); }
-    body.presenter-mode .stage-primary,
-    body.presenter-mode #inspectorSection { padding-inline-start: 0; }
+    .stage, .wb-grid { grid-template-columns: minmax(0, 1fr); }
+    .control-panel { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+    .stage-controls { margin-top: 0; align-content: start; }
+    .stage-tuner { padding-top: 0; border-top: 0; }
+    .case-tab { padding-inline: 9px; gap: 8px; }
+    .presenter-keys { gap: 10px; }
+    .header-in { flex-wrap: wrap; }
+  }
+  @media (max-width: 760px) {
+    :root { --gutter: 12px; --panel-space: 15px; --panel-gap: 12px; }
+    .control-panel { display: flex; gap: 12px; }
+    .header-in { gap: 10px; padding-block: 12px; }
+    .header-right { flex: 1 1 100%; gap: 10px; }
+    .header-in { flex-direction: column; align-items: stretch; }
+    .header-right { flex-basis: auto; }
+    .stage-q { font-size: 1.24rem; }
+    .listen-box { margin-top: 10px; }
+    .control-panel .hero-stat { margin: 0; padding: 12px; border-radius: 12px; }
+    .control-panel .hero-val { font-size: 1.65rem; }
+    .control-panel .hero-unit { font-size: .88rem; }
+    .control-panel .hero-sub { font-size: .85rem; }
+    .modes, .modes button { flex: 1; }
+    .case-tab { flex-direction: column; justify-content: center; padding: 8px 2px; font-size: .86rem; gap: 5px; text-align: center; }
+    .step-idx { width: 24px; height: 24px; font-size: .75rem; }
+    .case-tabs { gap: 4px; }
+    .tab-sub, .presenter-keys { display: none; }
+    .stage-tuner { border-top: 1px solid var(--border); padding-top: 12px; }
+    .stage-controls, .stage-primary { gap: 10px; }
+    .hero-stat { flex-wrap: wrap; padding-block: 15px; gap: 8px; }
+    .hero-stat-main { max-width: none; display: flex; flex-wrap: wrap; flex-shrink: 1; align-items: baseline; gap: 4px 10px; }
+    .hero-sub { border: 0; padding-left: 0; }
+    .playback-info { margin: 0 auto 0 0; font-size: .78rem; }
+    .ab-stack .audio-btn { padding: 9px; }
+    .ab-stack .btn-lbl { font-size: .84rem; }
+    .listen-cue { font-size: .86rem; }
+    .transport-vol-wrap { margin: 0; }
+    .transport-bar { gap: 2px; }
+    .transport-seek-wrap { gap: 6px; }
+    .step-grid { gap: 5px; }
+    .step-btn { font-size: .82rem; }
+    .plot-title { font-size: 1.05rem; }
+    #heroLegend { gap: 4px 12px; font-size: .8rem; }
+    .presenter-footer { flex-wrap: wrap; }
+    .plot-head .seg { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); }
+    .plot-head .seg button { grid-column: span 2; font-size: .76rem; white-space: normal; padding: 4px; }
+    .plot-head .seg button:nth-last-child(-n+2) { grid-column: span 3; }
+    .lab-jump { margin-left: 0; }
   }
   @media (forced-colors: active) {
     body.presenter-mode :is(.audio-btn, .track-btn).is-playing,
-    #presenterModeBtn.active {
+    .modes [aria-pressed="true"] {
       background: Highlight;
       color: HighlightText;
       border: 2px solid Highlight;
@@ -1396,21 +1285,24 @@
       outline-offset: -4px;
     }
   }
-/* === /P1 LAYOUT === */
 </style>
 </head>
-<body>
+<body class="presenter-mode">
 <header id="top">
   <div class="header-in">
     <div class="brand">
-      <h1>Digital LTI Filtering vs. Feedforward ANC</h1>
-      <span class="model-tag">Live Audio &amp; Signals Demo</span>
+      <span class="signal-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <div>
+        <h1>Digital LTI Filtering vs. Feedforward ANC</h1>
+        <span class="byline">Kevin Tang</span>
+      </div>
     </div>
     <div class="header-right">
-      <span class="byline">Kevin Tang</span>
-      <button type="button" class="btn sm subtle" id="presenterModeBtn" aria-pressed="true" title="Clean 1080p live demo layout" onclick="togglePresenterMode()">Presenter: On</button>
-      <button class="btn sm subtle" id="jumpWorkbenchTop" onclick="openLabTools()">Lab tools &darr;</button>
-      <button class="btn sm" id="fullScreen" onclick="toggleFullscreen()" hidden>Full screen</button>
+      <div class="modes" role="group" aria-label="Demo view">
+        <button type="button" id="presenterModeBtn" aria-pressed="true" onclick="togglePresenterMode(true)">Presenter</button>
+        <button type="button" id="jumpWorkbenchTop" aria-pressed="false" onclick="togglePresenterMode(false)">Lab tools</button>
+      </div>
+      <button id="fullScreen" onclick="toggleFullscreen()" aria-label="Full screen" title="Full screen" hidden><span aria-hidden="true"></span></button>
     </div>
   </div>
 </header>
@@ -1424,85 +1316,146 @@
       </button>
       <button class="case-tab" id="pr_500_ideal" onclick="applyPreset('500_ideal')">
         <span class="step-idx">2</span>
-        <span>500 Hz notch <span class="tab-sub">Notch &amp; 520 Hz drift</span></span>
+        <span>500 Hz notch <span class="tab-sub">Speech &amp; tone drift</span></span>
       </button>
       <button class="case-tab" id="pr_500_anc" onclick="applyPreset('500_anc')">
         <span class="step-idx">3</span>
-        <span>ANC delay <span class="tab-sub">Feedforward ANC</span></span>
+        <span>ANC delay <span class="tab-sub">Reference timing</span></span>
       </button>
     </div>
-    <div class="case-nav-right">
-      <button class="btn next-case" id="nextCase" onclick="nextCoreCase()">Next &rarr; 500 Hz notch</button>
-    </div>
   </nav>
-  <div class="variation-row" role="group" aria-label="Case variations"><button class="btn sm subtle" data-case="60_hpf" hidden id="pr_60_zerophase" aria-pressed="false" onclick="applyPreset('60_zerophase')">Causal vs. zero-phase (60 Hz)</button>
-<button class="btn sm subtle" data-case="500_ideal" hidden id="pr_520_detuned" aria-pressed="false" onclick="applyPreset('520_detuned')">Detuned 520 Hz</button>
-<button class="btn sm subtle" data-case="500_anc" hidden id="pr_500_gain_only" aria-pressed="false" onclick="applyPreset('500_gain_only')">Pure gain error (d=0, +15%)</button>
-<button class="btn sm subtle" data-case="500_anc" hidden id="pr_500_delay_gain" aria-pressed="false" onclick="applyPreset('500_delay_gain')">Delay + gain (d=5, +15%)</button>
-<button class="btn sm subtle" data-case="500_anc" hidden id="pr_500_1000_twotone" aria-pressed="false" onclick="applyPreset('500_1000_twotone')">Two-tone (500+1000 Hz, d=44)</button>
-<button type="button" class="btn sm subtle btn-reset-preset" id="resetPresetBtn" hidden>Reset to preset</button></div>
+  <div class="variation-row" role="group" aria-label="Case variations">
+    <button class="btn sm subtle" data-case="60_hpf" hidden id="pr_60_zerophase" aria-pressed="false" onclick="applyPreset('60_zerophase')">Causal vs. zero-phase (60 Hz)</button>
+    <button class="btn sm subtle" data-case="500_ideal" hidden id="pr_520_detuned" aria-pressed="false" onclick="applyPreset('520_detuned')">Detuned 520 Hz</button>
+    <button class="btn sm subtle" data-case="500_anc" hidden id="pr_500_gain_only" aria-pressed="false" onclick="applyPreset('500_gain_only')">Pure gain error (d=0, +15%)</button>
+    <button class="btn sm subtle" data-case="500_anc" hidden id="pr_500_delay_gain" aria-pressed="false" onclick="applyPreset('500_delay_gain')">Delay + gain (d=5, +15%)</button>
+    <button class="btn sm subtle" data-case="500_anc" hidden id="pr_500_1000_twotone" aria-pressed="false" onclick="applyPreset('500_1000_twotone')">Two-tone (500+1000 Hz, d=44)</button>
+    <button type="button" class="btn sm subtle btn-reset-preset" id="resetPresetBtn" hidden>Reset to preset</button>
+    <button class="btn sm lab-jump" onclick="openLabTools()">Audio sources &amp; exports ↓</button>
+  </div>
 
   <section class="stage" aria-labelledby="stageQuestion">
-    <section class="stage-intro" aria-label="Question and listening">
-      <div>
-        <h2 class="stage-q" id="stageQuestion">Can a high-pass filter quiet 60 Hz hum and keep speech clear?</h2>
-        <p class="stage-sub" id="stageSub">The hum sits below most speech frequencies. The filter reduces low frequencies and lets higher ones through.</p>
-      </div>
-
-      <section class="listen-box" id="guidedPlayer" aria-labelledby="listenTitle">
-        <div class="listen-head">
-          <h3 class="listen-head-title" id="listenTitle">Listen &amp; compare</h3>
-          <label class="sr-only" for="labSource">Speech sample</label><select id="labSource" class="lab-source-select" onchange="setSpeechSource(this.value)">
-          <option value="report" selected>Report sample (2.0 s)</option>
-          <option value="spoken">Spoken phrase (2.0 s)</option>
-          <option id="labCustomSource" value="custom" hidden>Uploaded or recorded audio</option>
-        </select>
+    <div class="control-panel">
+      <section class="stage-intro" aria-label="Question and listening">
+        <div>
+          <h2 class="stage-q" id="stageQuestion">Can a high-pass filter quiet 60 Hz hum and keep speech clear?</h2>
+          <p class="stage-sub" id="stageSub">The hum sits below most speech frequencies. The filter reduces low frequencies and lets higher ones through.</p>
         </div>
 
-        <div class="ab-stack">
-          <button class="audio-btn" id="listenA" aria-pressed="false">
-            <kbd class="key">A</kbd>
-            <span class="audio-btn-left"><span class="sig-dot" id="dotA"></span><span class="btn-lbl" id="lblA">With 60 Hz hum</span></span>
-            <span class="play-badge" aria-hidden="true">Playing</span>
-          </button>
-          <button class="audio-btn" id="listenB" aria-pressed="false">
-            <kbd class="key">B</kbd>
-            <span class="audio-btn-left"><span class="sig-dot" id="dotB"></span><span class="btn-lbl" id="lblB">High-pass filtered</span></span>
-            <span class="play-badge" aria-hidden="true">Playing</span>
-          </button>
-        </div>
-
-        <div class="transport-bar" aria-label="Shared playback transport">
-          <div class="transport-seek-wrap"><button class="btn sm" id="playPauseBtn" onclick="togglePlayPause()"><span id="playPauseIcon" aria-hidden="true">▶</span><span id="playPauseLabel" class="sr-only">Play</span></button>
-            <label class="sr-only" for="transportSeek">Playback position</label>
-            <input type="range" id="transportSeek" min="0" max="1000" step="1" value="0" aria-label="Playback seek position" />
-            <span class="mono muted-sm" id="transportTime">0.00 / 2.00 s</span>
+        <section class="listen-box" id="guidedPlayer" aria-labelledby="listenTitle">
+          <div class="listen-head">
+            <h3 class="listen-head-title" id="listenTitle">Compare audio</h3>
+            <label class="sr-only" for="labSource">Speech sample</label><select id="labSource" class="lab-source-select" onchange="setSpeechSource(this.value)">
+            <option value="report" selected>Report sample</option>
+            <option value="spoken">Spoken phrase</option>
+            <option id="labCustomSource" value="custom" hidden>Uploaded or recorded audio</option>
+          </select>
           </div>
-          <div class="transport-row">
-            
-            <button class="btn sm stop" id="stopBtn" onclick="stopAudio()">Stop</button>
-            <label class="loop-control"><input type="checkbox" id="loopChk" checked /> <span aria-hidden="true">↻</span><span class="sr-only">Loop playback</span></label>
-            <div class="transport-vol-wrap">
-              <label class="muted-sm" for="masterVolume">Vol</label>
-              <input type="range" id="masterVolume" min="0" max="150" step="5" value="100" aria-label="Listening volume (does not alter DSP metrics or WAV exports)" />
-              <span class="mono muted-sm" id="masterVolVal">100%</span>
+
+          <div class="ab-stack">
+            <button class="audio-btn" id="listenA" aria-pressed="false">
+              <kbd class="key">A</kbd>
+              <span class="audio-btn-left"><span class="sig-dot" id="dotA"></span><span class="btn-lbl" id="lblA">With 60 Hz hum</span></span>
+              <span class="play-badge" aria-hidden="true">Playing</span>
+            </button>
+            <button class="audio-btn" id="listenB" aria-pressed="false">
+              <kbd class="key">B</kbd>
+              <span class="audio-btn-left"><span class="sig-dot" id="dotB"></span><span class="btn-lbl" id="lblB">High-pass filtered</span></span>
+              <span class="play-badge" aria-hidden="true">Playing</span>
+            </button>
+          </div>
+
+          <div class="transport-bar" aria-label="Shared playback transport">
+            <div class="transport-seek-wrap"><button class="btn sm" id="playPauseBtn" onclick="togglePlayPause()"><span id="playPauseIcon" aria-hidden="true">▶</span><span id="playPauseLabel" class="sr-only">Play</span></button>
+              <label class="sr-only" for="transportSeek">Playback position</label>
+              <input type="range" id="transportSeek" min="0" max="1000" step="1" value="0" aria-label="Playback seek position" />
+              <span class="mono muted-sm" id="transportTime">0.00 / 2.00 s</span>
+            </div>
+            <div class="transport-row">
+
+              <button class="btn sm stop" id="stopBtn" onclick="stopAudio()">Stop</button>
+              <label class="loop-control" title="Loop playback"><input type="checkbox" id="loopChk" checked /> <span aria-hidden="true">↻</span><span class="sr-only">Loop playback</span></label>
+              <div class="transport-vol-wrap">
+                <label class="muted-sm" for="masterVolume">Volume</label>
+                <input type="range" id="masterVolume" min="0" max="150" step="5" value="100" aria-label="Listening volume (does not alter DSP metrics or WAV exports)" />
+                <span class="mono muted-sm" id="masterVolVal">100%</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <p class="listen-cue" id="resultListen">Switch from A to B and listen for less hum. On small speakers, compare the 60 Hz peaks in the chart.</p>
-        <p class="presenter-keys" aria-hidden="true">Keys: <kbd>A</kbd>/<kbd>B</kbd> play &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> cases &middot; <kbd>Esc</kbd> stop</p>
-        <p class="inline-status" id="audioStatus" role="status"></p>
+          <p class="listen-cue" id="resultListen">Switch from A to B and listen for less hum. On small speakers, compare the 60 Hz peaks in the chart.</p>
+          <p class="inline-status" id="audioStatus" role="alert"></p>
+        </section>
+
       </section>
 
-    </section>
+      <section class="stage-controls" aria-label="Adjust parameters">
+        <div class="stage-tuner">
+          <div id="stageCtrl1">
+            <div class="row"><label for="fc">High-pass cutoff</label><span class="val-pill" id="fcVal">150 Hz</span></div>
+            <input type="range" id="fc" min="80" max="260" step="10" value="150" oninput="clearPreset();update()" />
+            <div class="row"><span>Butterworth filter order</span><span class="mono muted-sm" id="ordVal">Order 4</span></div>
+            <input type="hidden" id="order" value="4" />
+            <div class="step-grid cols3">
+              <button class="step-btn" id="ordBtn2" onclick="setHpfOrder(2)">Order 2<span>Gentler slope</span></button>
+              <button class="step-btn active" id="ordBtn4" onclick="setHpfOrder(4)">Order 4<span>Default</span></button>
+              <button class="step-btn" id="ordBtn6" onclick="setHpfOrder(6)">Order 6<span>Steeper slope</span></button>
+            </div>
+          </div>
 
+          <div id="stageCtrl2" style="display:none">
+            <div class="row"><label for="q">Notch width (Q factor)</label><span class="val-pill" id="qVal">Q=10 (50.0 Hz BW)</span></div>
+            <div class="step-grid cols3">
+              <button class="step-btn" id="qBtn4" onclick="jumpQ(4)">Q = 4<span>125 Hz wide</span></button>
+              <button class="step-btn active" id="qBtn10" onclick="jumpQ(10)">Q = 10<span>50 Hz wide</span></button>
+              <button class="step-btn" id="qBtn20" onclick="jumpQ(20)">Q = 20<span>25 Hz wide</span></button>
+            </div>
+            <input type="range" id="q" min="2" max="35" step="1" value="10" oninput="clearPreset();update()" />
+            <div class="row">
+              <span>Tone frequency</span>
+              <span class="mono muted-sm" id="driftTag">500 Hz</span>
+            </div>
+            <div class="step-grid cols2">
+              <button class="step-btn active" id="driftBtn500" onclick="setToneDrift(500)">500 Hz<span>On the notch</span></button>
+              <button class="step-btn next-hint" id="driftBtn520" onclick="setToneDrift(520)">520 Hz drift<span>Off the notch</span></button>
+            </div>
+          </div>
+
+          <div id="stageCtrl3" style="display:none">
+            <div class="row"><label for="delay">Reference delay</label><span class="val-pill" id="dVal">0 smp (0.000 ms)</span></div>
+            <div class="step-grid" id="delayJumps">
+              <button class="step-btn active" id="dStep0" onclick="jumpDelay('ideal')">0 smp<span>Aligned</span></button>
+              <button class="step-btn" id="dStepBe" onclick="jumpDelay('be')">15 smp<span>First &gt;1&times;</span></button>
+              <button class="step-btn next-hint" id="dStep180" onclick="jumpDelay('180')">44 smp<span>1 ms lag &rarr;</span></button>
+              <button class="step-btn" id="dStep360" onclick="jumpDelay('360')">88 smp<span>Near wrap</span></button>
+            </div>
+            <input type="range" id="delay" min="0" max="150" step="1" value="0" oninput="clearPreset();update()" />
+            <p class="tuner-note" id="delayPrompt">Start at 0 samples (cancelled), then select 44 samples (about 1.0 ms).</p>
+          </div>
+        </div>
+        <details id="mathDetails" class="math-drawer">
+          <summary>
+            <span class="disclosure-title"><span class="chev" aria-hidden="true"></span>Show the math</span>
+            <span class="math-preview mono" id="mathPreview">|H(60 Hz)| = &minus;31.84 dB</span>
+          </summary>
+          <div class="math-body" id="mathBody"></div>
+          <div class="notch-settling" id="notchSettling" hidden></div>
+        </details>
+      </section>
+    </div>
     <section class="stage-primary" aria-label="Primary Figure">
+      <div class="hero-stat" id="heroStat" role="status" data-status="ok">
+        <div class="hero-stat-main">
+          <span class="hero-val mono" id="heroValue">31.8 dB</span>
+          <span class="hero-unit" id="heroUnit">less 60 Hz hum</span>
+        </div>
+        <div class="hero-sub" id="heroSub">The hum drops by 31.8 dB with a fourth-order filter and a 150 Hz cutoff.</div>
+      </div>
       <div class="plot-head">
         <div class="plot-title-row">
           <h3 class="plot-title" id="heroPlotTitle">Mixture Spectrum (60 Hz Tone, SNR 0 dB)</h3>
           <div class="plot-title-actions">
-            <span class="live-play-pill" id="livePlayBanner" aria-live="polite">Ready &middot; Press A or B</span>
+            <span class="live-play-pill" id="livePlayBanner" aria-live="polite">Ready</span>
             <button class="btn sm subtle" id="freezeWaveBtn" aria-pressed="false" onclick="toggleFreezeWave()" hidden>Freeze waveform</button>
             <span class="ref-badge mono" id="heroReportRef">Table 1 &middot; Fig. 2&ndash;3</span>
           </div>
@@ -1516,7 +1469,9 @@
         </div>
       </div>
       <div class="legend" id="heroLegend"></div>
-      <canvas id="cHero" width="780" height="370" role="img" aria-labelledby="heroPlotTitle" aria-describedby="heroCaption"></canvas>
+      <div class="chart-area" id="chartArea">
+        <canvas id="cHero" width="780" height="370" role="img" aria-labelledby="heroPlotTitle" aria-describedby="heroCaption"></canvas>
+      </div>
 <section id="zeroPhasePanel" aria-label="Zero-phase comparison" hidden>
   <p>Two-pass causal = H²; forward-backward = |H|²: magnitude-matched in the interior. One-pass H is shown as context. Zero-phase is offline/noncausal, with finite-clip boundary effects.</p>
   <div aria-label="Interior NRMSE metrics">
@@ -1549,67 +1504,8 @@
 <span class="sr-only" id="probeStatus" role="status" aria-live="polite" aria-atomic="true"></span></div>
       </div>
     </section>
-    <section class="stage-controls" aria-label="Tune and results">
-<div class="stage-tuner">
-        <div id="stageCtrl1">
-          <div class="row"><label for="fc">High-pass cutoff</label><span class="val-pill" id="fcVal">150 Hz</span></div>
-          <input type="range" id="fc" min="80" max="260" step="10" value="150" oninput="clearPreset();update()" />
-          <div class="row"><span>Butterworth filter order</span><span class="mono muted-sm" id="ordVal">Order 4</span></div>
-          <input type="hidden" id="order" value="4" />
-          <div class="step-grid cols3">
-            <button class="step-btn" id="ordBtn2" onclick="setHpfOrder(2)">Order 2<span>Gentler slope</span></button>
-            <button class="step-btn active" id="ordBtn4" onclick="setHpfOrder(4)">Order 4<span>Report default</span></button>
-            <button class="step-btn" id="ordBtn6" onclick="setHpfOrder(6)">Order 6<span>Steeper slope</span></button>
-          </div>
-        </div>
 
-        <div id="stageCtrl2" style="display:none">
-          <div class="row"><label for="q">Notch width (Q factor)</label><span class="val-pill" id="qVal">Q=10 (50.0 Hz BW)</span></div>
-          <div class="step-grid cols3">
-            <button class="step-btn active" id="qBtn10" onclick="jumpQ(10)">Report Q=10<span>50 Hz wide</span></button>
-            <button class="step-btn" id="qBtn4" onclick="jumpQ(4)">Widen Q=4<span>125 Hz wide</span></button>
-            <button class="step-btn" id="qBtn20" onclick="jumpQ(20)">Narrow Q=20<span>25 Hz wide</span></button>
-          </div>
-          <input type="range" id="q" min="2" max="35" step="1" value="10" oninput="clearPreset();update()" />
-          <div class="row">
-            <span>Tone frequency (fixed 500 Hz notch)</span>
-            <span class="mono muted-sm" id="driftTag">500 Hz</span>
-          </div>
-          <div class="step-grid cols2">
-            <button class="step-btn active" id="driftBtn500" onclick="setToneDrift(500)">500 Hz<span>On the notch</span></button>
-            <button class="step-btn next-hint" id="driftBtn520" onclick="setToneDrift(520)">520 Hz drift<span>Off the notch &rarr;</span></button>
-          </div>
-        </div>
-
-        <div id="stageCtrl3" style="display:none">
-          <div class="row"><label for="delay">Reference delay d</label><span class="val-pill" id="dVal">0 smp (0.000 ms)</span></div>
-          <div class="step-grid" id="delayJumps">
-            <button class="step-btn active" id="dStep0" onclick="jumpDelay('ideal')">0 smp<span>Aligned</span></button>
-            <button class="step-btn" id="dStepBe" onclick="jumpDelay('be')">15 smp<span>First &gt;1&times;</span></button>
-            <button class="step-btn next-hint" id="dStep180" onclick="jumpDelay('180')">44 smp<span>1 ms lag &rarr;</span></button>
-            <button class="step-btn" id="dStep360" onclick="jumpDelay('360')">88 smp<span>Near wrap</span></button>
-          </div>
-          <input type="range" id="delay" min="0" max="150" step="1" value="0" oninput="clearPreset();update()" />
-          <p class="tuner-note" id="delayPrompt">Start at 0 samples (cancelled), then select 44 samples (about 1.0 ms).</p>
-        </div>
-      </div>
-<div class="hero-stat" id="heroStat" data-status="ok">
-        <div class="hero-stat-main">
-          <span class="hero-val mono" id="heroValue">31.8 dB</span>
-          <span class="hero-unit" id="heroUnit">less 60 Hz hum</span>
-        </div>
-        <div class="hero-sub" id="heroSub">The hum drops by 31.8 dB with a fourth-order filter and a 150 Hz cutoff.</div>
-      </div>
-<details id="mathDetails" class="math-drawer">
-        <summary>
-          <span class="disclosure-title"><span class="chev" aria-hidden="true"></span>Show the math</span>
-          <span class="math-preview mono" id="mathPreview">|H(60 Hz)| = &minus;31.84 dB</span>
-        </summary>
-        <div class="math-body" id="mathBody"></div>
-        <div class="notch-settling" id="notchSettling" hidden></div>
-      </details>
-    </section>
-<section class="inspector-card" id="inspectorSection" tabindex="-1" aria-labelledby="inspectorTitle">
+    <section class="inspector-card" id="inspectorSection" tabindex="-1" aria-labelledby="inspectorTitle">
           <div class="inspector-head">
             <h3 id="inspectorTitle" tabindex="-1">System Lens</h3>
             <div class="seg" id="analysisView" role="group" aria-label="Inspector analysis view">
@@ -1634,6 +1530,17 @@
         </section>
   </section>
 
+  <footer class="presenter-footer">
+    <div class="presenter-keys">
+      <span><kbd>A</kbd> <kbd>B</kbd> Compare</span>
+      <span><kbd>←</kbd> <kbd>→</kbd> Cases</span>
+      <span><kbd>Esc</kbd> Stop</span>
+    </div>
+    <span class="playback-info">44.1 kHz &nbsp;·&nbsp; Matched gain</span>
+    <div class="case-nav-right">
+      <button class="btn next-case" id="nextCase" onclick="nextCoreCase()">Next &rarr; 500 Hz notch</button>
+    </div>
+  </footer>
   <section class="workbench" id="workbench" aria-label="DSP workbench">
     <details class="workbench-details" id="workbenchDetails">
       <summary id="workbenchSummary">
@@ -3071,7 +2978,7 @@ const PRESETS = Object.freeze(Object.fromEntries([
   preset('500_360','500_anc','Near full-cycle wrap (88 smp)','88 samples','Sec. 2 · Fig. 4',{delay:88}),
   preset('500_gain_only','500_anc','Pure gain error (d=0, +15%)','Gain only','Fig. 5',{eps:0.15}),
   preset('500_delay_gain','500_anc','Delay + gain error (d=5, +15%)','Delay + gain','Table 1 · Fig. 5',{delay:5,eps:0.15}),
-  preset('520_detuned','500_ideal','Detuned 520 Hz vs. 500 Hz notch','520 Hz detune','Sec. 4.3',{fTone:520}),
+  preset('520_detuned','500_ideal','Detuned 520 Hz vs. 500 Hz notch','520 Hz detune','Sec. 4.3',{fTone:520,heroPlot:'spec'}),
   preset('500_1000_twotone','500_anc','Two-tone limit (500 + 1000 Hz, d=44)','Two-tone limit','Sec. 4.4 · Fig. 6',{mode:'twotone',delay:44}),
   preset('60_zerophase','60_hpf','Causal vs. zero-phase (60 Hz HPF)','Zero phase','Sec. 4.5 · Fig. 7',{heroPlot:'phase',inspectView:'phase'})
 ]));
@@ -3435,7 +3342,7 @@ const defaultSpeech = DSP.makeSpeech();
 const spokenSpeech = DSP.decodeSpokenPcmBase64(document.getElementById('spokenPcm').textContent.trim());
 
 let sim = null;
-let presenterMode = false;
+let presenterMode = true;
 let heroDelayBox = null;
 let heroFreqBox = null;
 let inspectorFreqBox = null;
@@ -3689,8 +3596,7 @@ function syncPlayIndicators() {
     el.setAttribute('aria-pressed', on ? 'true' : 'false');
     if (on) {
       const slot = buttonId === 'listenA' ? 'A' : 'B';
-      const lbl = $(buttonId === 'listenA' ? 'lblA' : 'lblB');
-      liveLabel = 'Playing ' + slot + ': ' + (lbl ? lbl.textContent : activeTrack);
+      liveLabel = 'Playing ' + slot;
     }
   }
   for (const k of ['clean', 'noisy', 'lti', 'anc', 'ltiSpeech', 'causal2Pass', 'zeroPhase']) {
@@ -3699,11 +3605,11 @@ function syncPlayIndicators() {
     const on = Boolean(activeSrc) && activeTrack === k;
     el.classList.toggle('is-playing', on);
     el.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (on && !liveLabel) liveLabel = 'Playing: ' + k;
+    if (on && !liveLabel) liveLabel = 'Playing ' + TRACK_NAMES[k];
   }
   const banner = $('livePlayBanner');
   if (banner) {
-    banner.textContent = liveLabel ? ('\u25b6 ' + liveLabel) : 'Ready \u00b7 Press A or B';
+    banner.textContent = liveLabel || (isPaused ? 'Paused' : 'Ready');
     banner.classList.toggle('is-live', Boolean(liveLabel));
   }
   updateTransportUI();
@@ -3762,8 +3668,6 @@ function fadeOutAndStop(src, gain, now, fadeSec = AUDIO_FADE_SEC) {
 
 function stopAudio(preservePos = false) {
   playSeq++;
-  const hadTrack = Boolean(activeSrc || activeTrack || isPaused);
-  const prevTrackName = activeTrack ? (TRACK_NAMES[activeTrack] || activeTrack) : 'audio';
   const curPos = preservePos ? getTransportOffset() : 0;
   const oldSrc = activeSrc, oldGain = activeGain;
   activeSrc = null;
@@ -3784,11 +3688,7 @@ function stopAudio(preservePos = false) {
     fadeOutAndStop(oldSrc, oldGain, now, outFade);
   }
   syncPlayIndicators();
-  if (hadTrack) {
-    $('audioStatus').textContent = preservePos
-      ? 'Paused ' + prevTrackName + ' at ' + curPos.toFixed(2) + ' s.'
-      : 'Playback stopped.';
-  }
+  $('audioStatus').textContent = '';
   if (heroPlot === 'wave' && sim) renderHeroOnly();
 }
 
@@ -3855,7 +3755,7 @@ async function playTrack(id, keepOffset = true, origin = null, explicitOffsetSec
       hadOutgoing: Boolean(oldSrc)
     };
     syncPlayIndicators();
-    status.textContent = 'Playing: ' + (TRACK_NAMES[id] || id) + '.';
+    status.textContent = '';
     startTransportLoop();
   } catch {
     if (src) { try { src.disconnect(); } catch {} }
@@ -3976,16 +3876,9 @@ function toggleFreezeWave() {
 function togglePresenterMode(forceState) {
   presenterMode = typeof forceState === 'boolean' ? forceState : !presenterMode;
   document.body.classList.toggle('presenter-mode', presenterMode);
-  const btn = $('presenterModeBtn');
-  if (btn) {
-    btn.setAttribute('aria-pressed', presenterMode ? 'true' : 'false');
-    btn.classList.toggle('active', presenterMode);
-    btn.textContent = presenterMode ? 'Presenter: On' : 'Presenter mode';
-  }
-  if (presenterMode) {
-    const wb = $('workbenchDetails');
-    if (wb) wb.open = false;
-  }
+  $('presenterModeBtn').setAttribute('aria-pressed', String(presenterMode));
+  $('jumpWorkbenchTop').setAttribute('aria-pressed', String(!presenterMode));
+  $('workbenchDetails').open = !presenterMode;
   if (sim) renderAllCharts();
 }
 
@@ -4050,6 +3943,7 @@ function setBodeAxis(axis) {
   renderInspector();
 }
 function openLabTools() {
+  if (presenterMode) togglePresenterMode(false);
   $('workbenchDetails').open = true;
   const sum = $('workbenchSummary');
   sum.focus({preventScroll: true});
@@ -4071,6 +3965,7 @@ function highlightInspector() {
 }
 function openWorkbenchTo(view) {
   if (!view) { openLabTools(); return; }
+  if (presenterMode) togglePresenterMode(false);
   normalizeRoute(heroPlot, view);
   renderRoute();
   highlightInspector();
@@ -4137,10 +4032,10 @@ function setStageGroup(caseId) {
   const nextBtn = $('nextCase');
   if (nextBtn) {
     nextBtn.textContent = caseId === '60_hpf'
-      ? 'Next \u2192 500 Hz notch'
+      ? 'Next · 500 Hz notch →'
       : caseId === '500_ideal'
-        ? 'Next \u2192 Reference delay'
-        : 'Back to 60 Hz hum';
+        ? 'Next · ANC delay →'
+        : '↺ Restart at 60 Hz';
   }
 }
 
@@ -4276,6 +4171,9 @@ function applyPreset(id) {
 function nextCoreCase(step = 1) {
   const idx = CORE_CASES.indexOf(lastCorePreset);
   applyPreset(CORE_CASES[(idx + step + CORE_CASES.length) % CORE_CASES.length]);
+  if ($('guidedCases').getBoundingClientRect().bottom < 0) {
+    $('guidedCases').scrollIntoView({block: 'start'});
+  }
 }
 
 function setSpeechSource(val) {
@@ -4423,6 +4321,7 @@ function update(refreshAudio = true) {
   const cfg = getConfig();
   const speech = getActiveSpeech();
   const prevCfgSnap = prevAudioCfg;
+  const previousGain = sim?.commonGain;
   sim = DSP.simulate(cfg, speech, sim);
   prevAudioCfg = { ...cfg, speech };
 
@@ -4437,6 +4336,9 @@ function update(refreshAudio = true) {
   const snrDb = cfg.snr;
   const bw = m.bw;
   const isDetuned = trial === '500hz' && interfMode === 'single' && Math.abs(f - 500) >= 1;
+  if (activeCase === '500_ideal' && prevCfgSnap && prevCfgSnap.fTone !== cfg.fTone && !activePresetId) {
+    normalizeRoute(isDetuned ? 'spec' : 'voice', inspectorView);
+  }
   const isAmp = m.ancIsAmplifying;
   const tauMs = (d / FS * 1000).toFixed(3);
   playDuration = speech.length / FS;
@@ -4464,9 +4366,10 @@ function update(refreshAudio = true) {
     btn.setAttribute('aria-pressed', q === qv ? 'true' : 'false');
   }
   $('driftBtn500').classList.toggle('active', !isDetuned);
-  $('driftBtn520').classList.toggle('active', isDetuned);
+  $('driftBtn520').classList.toggle('active', f === 520);
+  $('driftBtn520').classList.toggle('next-hint', !isDetuned);
   $('driftBtn500').setAttribute('aria-pressed', !isDetuned ? 'true' : 'false');
-  $('driftBtn520').setAttribute('aria-pressed', isDetuned ? 'true' : 'false');
+  $('driftBtn520').setAttribute('aria-pressed', String(f === 520));
 
   // Dynamic Case 3 delay buttons driven by exact arccos((1+eps)/2)
   const beExact = sim.ancInfo.breakEvenSamples;
@@ -4475,10 +4378,10 @@ function update(refreshAudio = true) {
   const periodInt = Math.round(FS / f);
 
   $('dStepBe').innerHTML = beExact !== null
-    ? beInt + ' smp<span>First &gt;1&times; (' + beExact.toFixed(1) + ')</span>'
+    ? beInt + ' smp<span>First &gt;1&times;</span>'
     : 'N/A<span>No &le;1&times; crossing</span>';
-  $('dStep180').innerHTML = worstInt + ' smp<span>' + (d === 0 ? 'Try 1 ms lag \u2192' : 'Peak 180\u00b0') + '</span>';
-  $('dStep360').innerHTML = periodInt + ' smp<span>Near wrap</span>';
+  $('dStep180').innerHTML = worstInt + ' smp<span>Half cycle</span>';
+  $('dStep360').innerHTML = periodInt + ' smp<span>Full cycle</span>';
 
   const d0On = d === 0 && Math.abs(eps) < 1e-4;
   const dBeOn = beExact !== null && d === beInt;
@@ -4509,7 +4412,7 @@ function update(refreshAudio = true) {
   const specPct = m.specNrmse === null ? 'Unavailable' : (m.specNrmse * 100).toFixed(2) + '%';
   const specPctShort = m.specNrmse === null ? 'Short clip' : (m.specNrmse * 100).toFixed(1) + '%';
   const wavePct = m.waveNrmse === null ? 'Unavailable' : (m.waveNrmse * 100).toFixed(2) + '%';
-  const ltiHMagStr = fmtMagDb(m.respTone.magDb);
+  const ltiHMagStr = m.respTone.isNull ? '−∞ dB (null)' : fmtMagDb(m.respTone.magDb);
   const phaseStr = m.ancPhaseDeg >= 360
     ? m.ancPhaseDeg.toFixed(1) + '\u00b0 (mod ' + m.ancWrappedDeg.toFixed(1) + '\u00b0)'
     : m.ancPhaseDeg.toFixed(1) + '\u00b0';
@@ -4521,40 +4424,41 @@ function update(refreshAudio = true) {
   let pair;
 
   if (activeCase === '60_hpf') {
-    const ordWord = ord === 2 ? 'second' : ord === 6 ? 'sixth' : 'fourth';
     const cutNum = m.ltiNrDb !== null && Number.isFinite(m.ltiNrDb) ? m.ltiNrDb.toFixed(1) + ' dB' : fmtDb(m.ltiNrDb, m.ltiNrStatus);
-    qEl.textContent = 'Can a high-pass filter quiet 60 Hz hum and keep speech clear?';
+    qEl.textContent = 'Can we filter out the hum?';
     subEl.textContent = 'The hum sits below most speech frequencies. The causal Butterworth filter attenuates 60 Hz while preserving speech-band magnitude.';
     statEl.dataset.status = 'ok';
     valEl.textContent = cutNum;
     unitEl.textContent = 'less 60 Hz hum';
     hSubEl.textContent = m.specNrmse !== null
-      ? 'The ' + ordWord + '-order filter (fc=' + fc + ' Hz) gives ' + specPct + ' spectral loss, while passband phase lag yields ' + wavePct + ' waveform NRMSE.'
-      : 'Clip is too short (\u22640.25 s) for steady-state NRMSE metrics, while |H(60 Hz)| = ' + ltiHMagStr + '.';
-    cueEl.textContent = 'Switch from A to B and listen for less hum. On small speakers, compare the 60 Hz peaks in the chart.';
+      ? 'At a ' + fc + ' Hz cutoff, the speech spectrum has ' + specPct + ' normalized RMS error from 250 to 3500 Hz.'
+      : 'This clip is too short for a steady-state measurement. The filter response at 60 Hz is ' + ltiHMagStr + '.';
+    cueEl.textContent = 'Play A, then B. Listen for the low buzz under the voice and compare the peaks at 60 Hz.';
     mathPrev.textContent = '|H(60 Hz)| = ' + ltiHMagStr + ' \u00b7 max |p| = ' + sim.poleZero.maxPoleRadius.toFixed(4);
     mathBody.innerHTML =
       '<div><strong>Filter response:</strong> Order-' + ord + ' causal Butterworth HPF (<code>fc = ' + fc + ' Hz</code>) gives <code>|H(60 Hz)| = ' + ltiHMagStr + '</code> and <code>|H(500 Hz)| = ' + fmtMagDb(m.respPass.magDb) + '</code>.</div>' +
       '<div style="margin-top:4px;"><strong>Phase vs. magnitude:</strong> Clean speech shows <code>' + specPct + '</code> magnitude NRMSE (250&ndash;3500 Hz) vs. <code>' + wavePct + '</code> waveform NRMSE because causal group delay shifts lower speech harmonics in time.</div>';
     pair = [['noisy', 'With 60 Hz hum'], ['lti', 'High-pass filtered']];
   } else if (activeCase === '500_ideal') {
-    qEl.textContent = 'What happens when a 500 Hz tone overlaps speech?';
+    qEl.textContent = isDetuned ? 'What if the tone drifts?' : 'What does the notch take out?';
     if (isDetuned) {
       const cutStr = m.ltiNrDb !== null && Number.isFinite(m.ltiNrDb) ? m.ltiNrDb.toFixed(1) + ' dB' : fmtDb(m.ltiNrDb, m.ltiNrStatus);
       subEl.textContent = 'The notch stays fixed at 500 Hz, so a ' + f + ' Hz tone slips past the center null.';
       statEl.dataset.status = 'warn';
       valEl.textContent = cutStr;
-      unitEl.textContent = 'cut on the ' + f + ' Hz tone';
-      hSubEl.textContent = 'A fixed 500 Hz notch loses rejection as soon as the tone drifts to ' + f + ' Hz (|E|/|N| = ' + (m.ltiResidualRatio !== null ? m.ltiResidualRatio.toFixed(4) : 'unavailable') + ').';
-      cueEl.textContent = 'Compare A and B: the drifted ' + f + ' Hz tone is still audible after the fixed 500 Hz notch.';
-      pair = [['noisy', 'Noisy (' + f + ' Hz)'], ['lti', 'Fixed 500 Hz notch']];
+      unitEl.textContent = 'less ' + f + ' Hz tone';
+      hSubEl.textContent = m.ltiResidualRatio === null
+        ? 'The notch stays at 500 Hz. This clip is too short to measure the remaining tone.'
+        : 'The notch stays at 500 Hz. At ' + f + ' Hz, ' + (100 * m.ltiResidualRatio).toFixed(1) + '% of the tone amplitude gets through.';
+      cueEl.textContent = 'Play A, then B. Listen for the ' + f + ' Hz tone that remains after filtering.';
+      pair = [['noisy', 'With ' + f + ' Hz tone'], ['lti', 'Fixed 500 Hz notch']];
     } else {
       subEl.textContent = 'A 500 Hz notch places unit-circle zeros at 500 Hz, cutting both the tone and nearby speech formants.';
       statEl.dataset.status = (m.specNrmse ?? 0) > 0.2 ? 'warn' : 'info';
       valEl.textContent = specPctShort;
       unitEl.textContent = m.specNrmse === null ? 'steady-state window' : 'speech spectrum error';
-      hSubEl.textContent = 'At Q=' + q + ' (' + bw.toFixed(1) + ' Hz BW), pole radius |p| = ' + sim.poleZero.maxPoleRadius.toFixed(4) + ' yields ' + sim.impulse.settlingMs.toFixed(1) + ' ms ringing.';
-      cueEl.textContent = 'Compare clean and notch-filtered speech, then change Q to hear the width vs. ringing tradeoff.';
+      hSubEl.textContent = 'The notch also cuts speech near 500 Hz. At Q = ' + q + ', its bandwidth is ' + bw.toFixed(1) + ' Hz and ringing lasts ' + sim.impulse.settlingMs.toFixed(1) + ' ms.';
+      cueEl.textContent = 'Compare the voice alone in A and B. Select 520 Hz drift to add a tone above the notch center.';
       pair = [['clean', 'Clean speech'], ['ltiSpeech', 'Notch on speech']];
     }
     mathPrev.textContent = 'BW = 500/' + q + ' = ' + bw.toFixed(1) + ' Hz \u00b7 NRMSE ' + specPct;
@@ -4564,7 +4468,7 @@ function update(refreshAudio = true) {
   } else {
     qEl.textContent = interfMode === 'twotone'
       ? 'Can one reference delay cancel two tones at once?'
-      : 'How does a late noise reference affect cancellation?';
+      : 'What if the reference is late?';
     subEl.textContent = interfMode === 'twotone'
       ? 'With ' + f + ' Hz and ' + f2 + ' Hz tones present together, H_e(z) = 1 \u2212 g\u00b7z^(\u2212d) acts as a frequency comb with spacing Fs/d.'
       : 'Feedforward subtraction applies H_e(z) = 1 \u2212 (1 + \u03b5)z^(\u2212d) to the noise path while leaving speech untouched.';
@@ -4585,15 +4489,12 @@ function update(refreshAudio = true) {
         '<div><strong>Comb transfer function:</strong> <code>' + sim.ancInfo.transferText + '</code> gives <code>|H_e(' + t1.f + ' Hz)| = ' + t1.theoRatio.toFixed(4) + '</code> (meas <code>' + (t1.empRatio !== null ? t1.empRatio.toFixed(4) : 'N/A') + '</code>) and <code>|H_e(' + t2.f + ' Hz)| = ' + t2.theoRatio.toFixed(4) + '</code> (meas <code>' + (t2.empRatio !== null ? t2.empRatio.toFixed(4) : 'N/A') + '</code>).</div>' +
         '<div style="margin-top:4px;"><strong>Aggregate RMS residual:</strong> Theory <code>' + m.twoTone.aggregateTheoRatio.toFixed(4) + '</code>, measured <code>' + (m.twoTone.aggregateEmpRatio !== null ? m.twoTone.aggregateEmpRatio.toFixed(4) : 'N/A') + '</code>.</div>';
     } else {
-      const ampWord = m.ancTheoRatio < 1e-6 ? 'cancelled (exact zero)'
-        : m.ancTheoRatio < 0.995 ? 'quieter'
-        : m.ancTheoRatio > 1.005 ? 'louder' : 'near break-even';
       valEl.textContent = m.ancTheoRatio.toFixed(2) + '\u00d7';
       unitEl.textContent = 'of original ' + f + ' Hz amplitude';
       if (isAmp) {
         statEl.dataset.status = 'warn';
-        hSubEl.textContent = 'At d = ' + d + ' samples (' + tauMs + ' ms, ' + phaseStr + '), residual is ' + m.ancTheoRatio.toFixed(4) + '\u00d7 (' + ampWord + ').';
-        cueEl.textContent = 'Compare A and B at matched gain: subtracting a lagged reference reinforces the ' + f + ' Hz tone.';
+        hSubEl.textContent = 'At ' + tauMs + ' ms, the phase shift is ' + phaseStr + '. Subtraction reinforces the tone.';
+        cueEl.textContent = 'Compare A and B. The tone gets louder with ANC. Select 0 smp to restore cancellation.';
         $('delayPrompt').textContent = beExact !== null
           ? 'Exceeds theoretical break-even d_BE = ' + beExact.toFixed(2) + ' smp (' + sim.ancInfo.breakEvenAngleDeg.toFixed(1) + '\u00b0); first amplifying integer is d = ' + beInt + '.'
           : 'Gain mismatch (g = ' + (1 + eps).toFixed(2) + ') leaves residual above 1\u00d7 across this phase.';
@@ -4609,10 +4510,10 @@ function update(refreshAudio = true) {
         $('delayPrompt').textContent = 'One exact ' + f + ' Hz period is ' + (FS / f).toFixed(2) + ' samples, so d=' + d + ' leaves residual ' + m.ancTheoRatio.toFixed(4) + '\u00d7.';
       } else {
         statEl.dataset.status = 'ok';
-        hSubEl.textContent = 'At d = ' + d + ' samples (' + tauMs + ' ms), residual ratio is ' + m.ancTheoRatio.toFixed(4) + '\u00d7 (' + ampWord + ').';
-        cueEl.textContent = d === 0
-          ? 'Listen at 0 samples (cancelled), then try ' + worstInt + ' samples (~1 ms) and compare A and B again.'
-          : 'Compare A and B below the ' + (beExact !== null ? beExact.toFixed(1) + '-sample' : 'break-even') + ' threshold.';
+        hSubEl.textContent = d === 0
+          ? 'The reference matches the tone in phase and gain. Subtracting it cancels the tone and leaves the speech.'
+          : 'A delay of ' + tauMs + ' ms shifts the reference by ' + phaseStr + '. The remaining amplitude is ' + m.ancTheoRatio.toFixed(4) + '× the original.';
+        cueEl.textContent = 'Play B, then select ' + worstInt + ' smp while it plays. Listen for the tone to grow louder.';
         $('delayPrompt').textContent = d === 0
           ? 'Start at 0 samples (exact cancellation), then try ' + worstInt + ' samples (~1.0 ms) or Two-Tone mode.'
           : (beExact !== null
@@ -4688,7 +4589,7 @@ function update(refreshAudio = true) {
     const filterChanged = speechChanged || prevCfgSnap.trial !== cfg.trial || prevCfgSnap.fc !== cfg.fc ||
       prevCfgSnap.order !== cfg.order || prevCfgSnap.q !== cfg.q;
     const ancChanged = prevCfgSnap.delay !== cfg.delay || prevCfgSnap.eps !== cfg.eps;
-    const needAudioRefresh =
+    const needAudioRefresh = previousGain !== sim.commonGain ||
       (activeTrack === 'clean' && speechChanged) ||
       (activeTrack === 'noisy' && noiseChanged) ||
       ((activeTrack === 'ltiSpeech' || activeTrack === 'causal2Pass' || activeTrack === 'zeroPhase') && filterChanged) ||
@@ -4725,7 +4626,8 @@ function figH(kind, plotMode, containerW) {
   // Only the primary ANC view stacks phasor and delay panels; the lens is a single z-plane.
   if (kind === 'primary' && plotMode === 'anc' && containerW < 540) return 472;
   if (presenterMode) {
-    return kind === 'primary' ? (containerW >= 640 ? 300 : containerW >= 420 ? 260 : 220) : (containerW >= 540 ? 228 : 210);
+    if (window.innerWidth < 1020) return containerW >= 500 ? 310 : 240;
+    return $('chartArea').clientHeight;
   }
   return kind === 'primary' ? (containerW >= 640 ? 320 : containerW >= 420 ? 280 : 240) : (containerW >= 540 ? 280 : 260);
 }
@@ -4850,9 +4752,9 @@ function drawProbeLine(ctx, x, pT, pB, hz, W, pL, pR) {
 }
 
 /* Chart 1: Mixture Spectrum */
-function drawSpectrumOn(id, cssW, cssH, isHero) {
+function drawSpectrumOn(id, cssW, cssH, isHero, comparePair) {
   const { ctx, W, H } = prepCanvas(id, cssW, cssH);
-  const pL = W < 360 ? 38 : 48, pR = 14, pT = 24, pB = 30, w = W - pL - pR, h = H - pT - pB;
+  const pL = W < 360 ? 38 : 54, pR = 14, pT = 24, pB = 30, w = W - pL - pR, h = H - pT - pB;
   const maxF = trial === '60hz' ? 1000 : 1400;
   const minDb = -90, maxDb = 0;
   const xS = hz => pL + (hz / maxF) * w;
@@ -4861,11 +4763,11 @@ function drawSpectrumOn(id, cssW, cssH, isHero) {
 
   ctx.fillStyle = 'rgba(37, 99, 235, 0.055)';
   ctx.fillRect(xS(300), pT, xS(maxF) - xS(300), h);
-  ctx.font = '600 ' + (W < 340 ? '9.5px ' : '10.5px ') + CHART.sans;
-  ctx.fillStyle = '#1e56a0'; ctx.textAlign = 'left';
-  ctx.fillText(W < 360 ? 'Speech (300\u2013' + maxF + ' Hz)' : 'Speech band (300\u2013' + maxF + ' Hz)', xS(300) + 6, pT + 14);
+  ctx.font = '600 ' + (W < 340 ? '9.5px ' : W >= 550 ? '12.5px ' : '10.5px ') + CHART.sans;
+  ctx.fillStyle = '#1e56a0'; ctx.textAlign = 'right';
+  ctx.fillText(W < 360 ? 'Speech band' : 'Speech band (300–' + maxF + ' Hz)', W - pR - 6, pT + 14);
 
-  ctx.font = (W < 360 ? '9.5px ' : '10.5px ') + CHART.mono;
+  ctx.font = (W < 360 ? '9.5px ' : W >= 550 ? '12.5px ' : '10.5px ') + CHART.mono;
   for (const db of [0, -20, -40, -60, -80]) {
     ctx.strokeStyle = CHART.grid; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(pL, yS(db)); ctx.lineTo(W - pR, yS(db)); ctx.stroke();
@@ -4894,10 +4796,23 @@ function drawSpectrumOn(id, cssW, cssH, isHero) {
   const rLti = getSpecRms(sim.spectra, 'lti');
   const rAnc = getSpecRms(sim.spectra, 'anc');
   const rClean = getSpecRms(sim.spectra, 'clean');
-  plotSpec(rNoisy, '#d97706', 1.6);
-  plotSpec(rLti, '#2563eb', 2.0, [7, 3]);
-  plotSpec(rAnc, ancCol, 1.8, [10, 3, 2, 3]);
-  plotSpec(rClean, '#6b7280', 1.2, [2, 3]);
+  plotSpec(rNoisy, '#d97706', comparePair ? 2.6 : 1.6);
+  plotSpec(rLti, '#2563eb', comparePair ? 2.6 : 2, [7, 3]);
+  if (!comparePair) {
+    plotSpec(rAnc, ancCol, 1.8, [10, 3, 2, 3]);
+    plotSpec(rClean, '#6b7280', 1.2, [2, 3]);
+  }
+
+  if (comparePair && W >= 470) {
+    const peakX = xS(m.f);
+    const inputY = yS(interpSpectrumDb(freqs, rNoisy, m.f));
+    const outputY = yS(interpSpectrumDb(freqs, rLti, m.f));
+    const label = (text, x, y, color, edge) => drawPill(ctx, x, Math.min(y - 10, H - pB - 20), text, {
+      font: '700 12px ' + CHART.sans, align: edge, color, bg: '#fff', border: color, padX: 6, h: 20, r: 6
+    });
+    label('A', peakX - 9, inputY, '#ab5606', 'right');
+    label('B', peakX + 9, outputY, '#2055cc', 'left');
+  }
 
   const markerTones = interfMode === 'twotone' ? [m.f, m.f2 || 1000] : [m.f];
   for (let idx = 0; idx < markerTones.length; idx++) {
@@ -4906,7 +4821,7 @@ function drawSpectrumOn(id, cssW, cssH, isHero) {
     ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 1.1; ctx.setLineDash([4, 3]);
     ctx.beginPath(); ctx.moveTo(xS(ft), pT); ctx.lineTo(xS(ft), H - pB); ctx.stroke(); ctx.setLineDash([]);
     const lbl = ft + ' Hz';
-    const font = '600 10px ' + CHART.sans;
+    const font = '600 12px ' + CHART.sans;
     ctx.font = font;
     const tw = ctx.measureText(lbl).width + 10;
     const flipLeft = ft >= 900 || (markerTones.length > 1 && idx === 0 && xS(ft) + tw + 8 > xS(markerTones[1]) - 54) || (xS(ft) + tw + 6 > W - pR);
@@ -4927,10 +4842,10 @@ function drawSpectrumOn(id, cssW, cssH, isHero) {
   if (probeHz <= maxF) {
     const px = xS(probeHz);
     drawProbeLine(ctx, px, pT, H - pB, probeHz, W, pL, pR);
-    drawIntersectionDot(ctx, px, yS(interpSpectrumDb(freqs, rClean, probeHz)), '#6b7280');
+    if (!comparePair) drawIntersectionDot(ctx, px, yS(interpSpectrumDb(freqs, rClean, probeHz)), '#6b7280');
     drawIntersectionDot(ctx, px, yS(interpSpectrumDb(freqs, rNoisy, probeHz)), '#d97706');
     drawIntersectionDot(ctx, px, yS(interpSpectrumDb(freqs, rLti, probeHz)), '#2563eb');
-    drawIntersectionDot(ctx, px, yS(interpSpectrumDb(freqs, rAnc, probeHz)), ancCol);
+    if (!comparePair) drawIntersectionDot(ctx, px, yS(interpSpectrumDb(freqs, rAnc, probeHz)), ancCol);
   } else {
     drawPill(ctx, W - pR - 4, H - pB - 20, 'Probe ' + probeHz + ' Hz \u2192', {
       font: '600 9.5px ' + CHART.mono,
@@ -4945,7 +4860,7 @@ function drawSpectrumOn(id, cssW, cssH, isHero) {
   }
 
   drawAxes(ctx, pL, pT, w, h, false);
-  ctx.font = (W < 340 ? '9.5px ' : '10.5px ') + CHART.mono; ctx.fillStyle = CHART.label;
+  ctx.font = (W < 340 ? '9.5px ' : W >= 550 ? '12.5px ' : '10.5px ') + CHART.mono; ctx.fillStyle = CHART.label;
   const step = W < 340 ? (maxF === 1000 ? 500 : 700) : (maxF === 1000 ? 200 : 350);
   for (let hz = 0; hz <= maxF; hz += step) {
     ctx.textAlign = hz === 0 ? 'left' : (hz === maxF ? 'right' : 'center');
@@ -4956,7 +4871,7 @@ function drawSpectrumOn(id, cssW, cssH, isHero) {
 /* Chart 2: Speech & Filter Tradeoff */
 function drawVoiceImpactOn(id, cssW, cssH, isHero) {
   const { ctx, W, H } = prepCanvas(id, cssW, cssH);
-  const pL = W < 360 ? 38 : 48, pR = W < 360 ? 38 : 46, pT = 26, pB = 30, w = W - pL - pR, h = H - pT - pB;
+  const pL = W < 360 ? 38 : 54, pR = W < 360 ? 38 : 50, pT = 26, pB = 30, w = W - pL - pR, h = H - pT - pB;
   const maxF = trial === '60hz' ? 1000 : 1400;
   const xS = hz => pL + (hz / maxF) * w;
   const yS = db => pT + ((0 - Math.max(-90, Math.min(0, db))) / 90) * h;
@@ -4966,7 +4881,7 @@ function drawVoiceImpactOn(id, cssW, cssH, isHero) {
   ctx.fillStyle = 'rgba(37, 99, 235, 0.05)';
   ctx.fillRect(xS(300), pT, xS(maxF) - xS(300), h);
 
-  ctx.font = (W < 360 ? '9.5px ' : '10.5px ') + CHART.mono;
+  ctx.font = (W < 360 ? '9.5px ' : W >= 550 ? '12.5px ' : '10.5px ') + CHART.mono;
   for (const db of [0, -20, -40, -60, -80]) {
     ctx.strokeStyle = CHART.grid; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(pL, yS(db)); ctx.lineTo(W - pR, yS(db)); ctx.stroke();
@@ -5015,7 +4930,7 @@ function drawVoiceImpactOn(id, cssW, cssH, isHero) {
 
   const m = normMetrics(sim);
   const specStr = m.specNrmse !== null ? (m.specNrmse * 100).toFixed(2) + '%' : 'N/A';
-  const badge = '|H(' + m.f + ')|=' + fmtMagDb(m.respTone.magDb) + ' \u00b7 Spec ' + specStr;
+  const badge = m.respTone.isNull ? 'Filter null at ' + m.f + ' Hz' : '|H(' + m.f + ')| = ' + fmtMagDb(m.respTone.magDb) + ' · Spec ' + specStr;
   drawPill(ctx, W - pR, 4, badge, {
     font: '600 ' + (W < 360 ? '9px ' : '10px ') + CHART.mono,
     align: 'right',
@@ -5049,7 +4964,7 @@ function drawVoiceImpactOn(id, cssW, cssH, isHero) {
   }
 
   drawAxes(ctx, pL, pT, w, h, true);
-  ctx.font = (W < 340 ? '9.5px ' : '10.5px ') + CHART.mono; ctx.fillStyle = CHART.label;
+  ctx.font = (W < 340 ? '9.5px ' : W >= 550 ? '12.5px ' : '10.5px ') + CHART.mono; ctx.fillStyle = CHART.label;
   const step = W < 340 ? (maxF === 1000 ? 500 : 700) : (maxF === 1000 ? 200 : 350);
   for (let hz = 0; hz <= maxF; hz += step) {
     ctx.textAlign = hz === 0 ? 'left' : (hz === maxF ? 'right' : 'center');
@@ -5078,7 +4993,7 @@ function drawPhasorSub(ctx, ox, oy, pw, ph) {
   const cx = ox + pw * 0.43, cy = oy + ph * 0.48;
   const rad = Math.min(pw * 0.24, ph * 0.27);
 
-  ctx.font = '600 11px ' + CHART.sans; ctx.fillStyle = CHART.text; ctx.textAlign = 'left';
+  ctx.font = '650 13px ' + CHART.sans; ctx.fillStyle = CHART.text; ctx.textAlign = 'left';
   ctx.fillText(interfMode === 'twotone' ? 'Dual-Tone Phasors (E = N \u2212 R)' : 'Complex Phasor (E = N \u2212 R)', ox + 6, oy + 14);
 
   ctx.strokeStyle = CHART.divider; ctx.lineWidth = 1;
@@ -5091,8 +5006,8 @@ function drawPhasorSub(ctx, ox, oy, pw, ph) {
   ctx.fillStyle = 'rgba(5, 150, 105, 0.08)';
   ctx.strokeStyle = 'rgba(9, 101, 73, 0.6)'; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
   ctx.beginPath(); ctx.arc(cx + rad, cy, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
-  ctx.font = '600 9.5px ' + CHART.sans; ctx.fillStyle = CHART.stableLabel; ctx.textAlign = 'center';
-  ctx.fillText('Cancel disk (|E| < |N|)', cx + rad * 0.72, cy - rad - 7);
+  ctx.font = '600 11px ' + CHART.sans; ctx.fillStyle = CHART.stableLabel; ctx.textAlign = 'center';
+  ctx.fillText('Cancellation region', cx + rad * 0.72, cy - rad - 9);
 
   // Reference circle |R| = g
   ctx.strokeStyle = CHART.refCircle; ctx.lineWidth = 1.1; ctx.setLineDash([3, 3]);
@@ -5109,15 +5024,15 @@ function drawPhasorSub(ctx, ox, oy, pw, ph) {
     ctx.lineTo(cx + rad * g * Math.cos(beRad), cy - rad * g * Math.sin(beRad));
     ctx.stroke(); ctx.setLineDash([]);
     ctx.font = '600 9px ' + CHART.mono; ctx.fillStyle = CHART.dark; ctx.textAlign = 'left';
-    ctx.fillText('+' + info.breakEvenAngleDeg.toFixed(1) + '\u00b0 BE', cx + rad * g * Math.cos(beRad) + 4, cy + rad * g * Math.sin(beRad) + 9);
-    ctx.fillText('\u2212' + info.breakEvenAngleDeg.toFixed(1) + '\u00b0 BE', cx + rad * g * Math.cos(beRad) + 4, cy - rad * g * Math.sin(beRad) - 3);
+    if (!presenterMode) ctx.fillText('+' + info.breakEvenAngleDeg.toFixed(1) + '\u00b0 BE', cx + rad * g * Math.cos(beRad) + 4, cy + rad * g * Math.sin(beRad) + 9);
+    if (!presenterMode) ctx.fillText('\u2212' + info.breakEvenAngleDeg.toFixed(1) + '\u00b0 BE', cx + rad * g * Math.cos(beRad) + 4, cy - rad * g * Math.sin(beRad) - 3);
   }
 
   // Noise N = 1
   const nx = cx + rad, ny = cy;
   drawArrow(ctx, cx, cy, nx, ny, '#d97706', 2.4);
-  drawPill(ctx, cx + rad * 0.56, cy + 5, 'N', {
-    font: '700 9.5px ' + CHART.mono, align: 'center',
+  drawPill(ctx, nx + 10, cy + 5, 'N', {
+    font: '700 11px ' + CHART.mono, align: 'center',
     bg: CHART.badgeStrong, border: '#fcd34d', color: '#98510a', padX: 4, h: 14, r: 4
   });
 
@@ -5146,12 +5061,12 @@ function drawPhasorSub(ctx, ox, oy, pw, ph) {
       }
     });
     const t1 = tones[0], t2 = tones[1];
-    ctx.font = '600 9.5px ' + CHART.mono; ctx.textAlign = 'left';
+    ctx.font = '600 11px ' + CHART.mono; ctx.textAlign = 'left';
     ctx.fillStyle = cols[0];
     ctx.fillText(t1.f + 'Hz: ' + t1.theoRatio.toFixed(3) + '\u00d7 (' + t1.wrappedDeg.toFixed(0) + '\u00b0)', ox + 6, oy + ph - 32);
     ctx.fillStyle = cols[1];
     ctx.fillText(t2.f + 'Hz: ' + t2.theoRatio.toFixed(3) + '\u00d7 (' + t2.wrappedDeg.toFixed(0) + '\u00b0)', ox + 6, oy + ph - 19);
-    ctx.font = '9.5px ' + CHART.mono; ctx.fillStyle = CHART.secondary;
+    ctx.font = '11px ' + CHART.mono; ctx.fillStyle = CHART.secondary;
     ctx.fillText('\u03c4 = ' + tauMs + ' ms \u00b7 g = ' + g.toFixed(2) + ' \u00b7 agg ' + m.twoTone.aggregateTheoRatio.toFixed(3) + '\u00d7', ox + 6, oy + ph - 6);
     return;
   }
@@ -5159,23 +5074,23 @@ function drawPhasorSub(ctx, ox, oy, pw, ph) {
   const phiRad = m.ancPhaseDeg * Math.PI / 180;
   const rx = cx + rad * g * Math.cos(phiRad), ry = cy + rad * g * Math.sin(phiRad);
   drawArrow(ctx, cx, cy, rx, ry, '#2563eb', 2.4);
-  if (rad * g > 14) {
+  const exactZero = m.ancTheoRatio < 1e-6;
+  if (!exactZero && rad * g > 14) {
     const rLen = Math.hypot(rx - cx, ry - cy) || 1;
     const perpX = -(ry - cy) / rLen, perpY = (rx - cx) / rLen;
-    const side = (rx - cx) * perpY >= 0 ? 1 : -1;
+    const side = perpY > 0 ? -1 : 1;
     drawPill(ctx, cx + 0.52 * (rx - cx) + side * perpX * 13, cy + 0.52 * (ry - cy) + side * perpY * 13 - 7, 'R', {
-      font: '700 9.5px ' + CHART.mono, align: 'center',
+      font: '700 11px ' + CHART.mono, align: 'center',
       bg: CHART.badgeStrong, border: '#93c5fd', color: '#1e56a0', padX: 4, h: 14, r: 4
     });
   }
 
   const resStroke = m.ancIsAmplifying ? '#e11d48' : '#059669';
   const resText = m.ancIsAmplifying ? CHART.dangerLabel : CHART.stableLabel;
-  const exactZero = m.ancTheoRatio < 1e-6;
   if (exactZero) {
     ctx.fillStyle = '#059669'; ctx.beginPath(); ctx.arc(nx, ny, 4.5, 0, Math.PI * 2); ctx.fill();
-    drawPill(ctx, nx, ny - 24, 'E = 0 (exact)', {
-      font: '700 10px ' + CHART.mono, align: 'center',
+    drawPill(ctx, nx, ny - 24, 'R = N · E = 0', {
+      font: '700 11px ' + CHART.mono, align: 'center',
       bg: CHART.pill, border: '#a7f3d0', color: CHART.stableLabel, padX: 5, h: 16, r: 5
     });
   } else {
@@ -5189,20 +5104,20 @@ function drawPhasorSub(ctx, ox, oy, pw, ph) {
     }
     const px = mx + perpX * 18, py = my + perpY * 18 - 8;
     drawPill(ctx, px, py, 'E: ' + m.ancTheoRatio.toFixed(3) + '\u00d7', {
-      font: '700 10px ' + CHART.mono, align: 'center',
+      font: '700 11px ' + CHART.mono, align: 'center',
       bg: CHART.pill, border: m.ancIsAmplifying ? '#fecdd3' : '#a7f3d0', color: resText,
       padX: 5, h: 16, r: 5, minX: ox + 4, maxX: ox + pw - 4
     });
   }
 
-  ctx.font = '600 10.5px ' + CHART.sans; ctx.fillStyle = resText; ctx.textAlign = 'left';
+  ctx.font = '600 11.5px ' + CHART.sans; ctx.fillStyle = resText; ctx.textAlign = 'left';
   ctx.fillText(
     exactZero ? (pw < 300 ? 'Aligned + matched \u2192 exact cancellation' : 'Aligned & gain-matched \u2192 exact cancellation')
       : m.ancIsAmplifying ? 'Outside cancel disk \u2192 louder (' + m.ancTheoRatio.toFixed(3) + '\u00d7)'
       : 'Inside cancel disk \u2192 quieter (' + m.ancTheoRatio.toFixed(3) + '\u00d7)',
     ox + 6, oy + ph - 20
   );
-  ctx.font = '9.5px ' + CHART.mono; ctx.fillStyle = CHART.secondary;
+  ctx.font = '11px ' + CHART.mono; ctx.fillStyle = CHART.secondary;
   ctx.fillText('\u03c6 = ' + m.ancPhaseDeg.toFixed(1) + '\u00b0 \u00b7 \u03c4 = ' + tauMs + ' ms \u00b7 g = ' + g.toFixed(2), ox + 6, oy + ph - 6);
 }
 
@@ -5219,13 +5134,13 @@ function drawDelaySub(ctx, ox, oy, pw, ph, recordHitbox) {
     heroDelayBox = { pL: x0, pR: x0 + w, pT: y0, pB: y0 + h, w };
   }
 
-  ctx.font = '600 11px ' + CHART.sans; ctx.fillStyle = CHART.text; ctx.textAlign = 'left';
-  ctx.fillText(pw < 300 ? 'Noise-path |H_e| vs. d (drag curve)' : 'Residual |H_e(e^j\u03a9)| vs. Delay d' + (recordHitbox ? ' (drag curve)' : ''), ox + 6, oy + 14);
+  ctx.font = '650 13px ' + CHART.sans; ctx.fillStyle = CHART.text; ctx.textAlign = 'left';
+  ctx.fillText('Residual amplitude vs. delay', ox + 6, oy + 14);
 
   ctx.fillStyle = 'rgba(225, 29, 72, 0.06)';
   ctx.fillRect(x0, y0, w, yR(1) - y0);
 
-  ctx.font = '9.5px ' + CHART.mono;
+  ctx.font = '11px ' + CHART.mono;
   for (const r of [0, 0.5, 1.0, 1.5, 2.0]) {
     ctx.strokeStyle = r === 1 ? '#e11d48' : CHART.grid; ctx.lineWidth = r === 1 ? 1.2 : 1;
     ctx.beginPath(); ctx.moveTo(x0, yR(r)); ctx.lineTo(x0 + w, yR(r)); ctx.stroke();
@@ -5233,17 +5148,18 @@ function drawDelaySub(ctx, ox, oy, pw, ph, recordHitbox) {
     ctx.fillText(r.toFixed(1), x0 - 5, yR(r) + 3);
   }
 
-  // Reference 60 Hz or 1000 Hz second curve
-  const secFreq = interfMode === 'twotone' ? (m.f2 || 1000) : 60;
-  ctx.strokeStyle = interfMode === 'twotone' ? '#0b6e78' : 'rgba(9, 101, 73, 0.65)';
-  ctx.lineWidth = interfMode === 'twotone' ? 1.8 : 1.3;
-  ctx.setLineDash([4, 3]);
-  ctx.beginPath();
-  for (let i = 0; i <= maxD; i++) {
-    const x = xD(i), y = yR(DSP.theoRatio(secFreq, i, m.eps));
-    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  if (interfMode === 'twotone') {
+    ctx.strokeStyle = '#0b6e78';
+    ctx.lineWidth = 1.8;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    for (let i = 0; i <= maxD; i++) {
+      const x = xD(i), y = yR(DSP.theoRatio(m.f2 || 1000, i, m.eps));
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
   }
-  ctx.stroke(); ctx.setLineDash([]);
 
   // Primary tone curve
   ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.1; ctx.beginPath();
@@ -5257,7 +5173,7 @@ function drawDelaySub(ctx, ox, oy, pw, ph, recordHitbox) {
     const bx = xD(info.breakEvenSamples);
     ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
     ctx.beginPath(); ctx.moveTo(bx, y0); ctx.lineTo(bx, y0 + h); ctx.stroke(); ctx.setLineDash([]);
-    drawPill(ctx, bx + 4, y0 + 2, 'BE ' + info.breakEvenSamples.toFixed(1), {
+    drawPill(ctx, bx + 4, y0 + 2, '1× at ' + info.breakEvenSamples.toFixed(1), {
       font: '600 9px ' + CHART.mono, align: 'left',
       bg: CHART.badgeStrong, border: '#fecdd3', color: CHART.dangerLabel, padX: 4, h: 15, r: 4,
       minX: x0 + 2, maxX: x0 + w - 2
@@ -5297,23 +5213,23 @@ function drawDelaySub(ctx, ox, oy, pw, ph, recordHitbox) {
       ctx.strokeStyle = dotStroke; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cyTheo, 5.5, 0, Math.PI * 2); ctx.stroke();
     }
     const pill = 'd=' + m.d + ' \u00b7 ' + (sim.measurement.validAnc && m.ancEmpRatio !== null ? m.ancEmpRatio.toFixed(3) + '\u00d7' : m.ancTheoRatio.toFixed(3) + '\u00d7 (th)');
-    const py = cyTheo < y0 + 30 ? cyTheo + 11 : cyTheo - 23;
+    const py = cyTheo < y0 + 45 ? cyTheo + 11 : cyTheo - 23;
     drawPill(ctx, cx, py, pill, {
-      font: '700 9.5px ' + CHART.mono, align: 'center',
+      font: '700 11px ' + CHART.mono, align: 'center',
       bg: CHART.pill, border: m.ancIsAmplifying ? '#fecdd3' : '#a7f3d0', color: resTextCol,
       padX: 5, h: 17, r: 5, minX: x0 + 2, maxX: x0 + w - 2
     });
   }
 
   drawAxes(ctx, x0, y0, w, h, false);
-  ctx.font = '9.5px ' + CHART.mono; ctx.fillStyle = CHART.label;
+  ctx.font = '11px ' + CHART.mono; ctx.fillStyle = CHART.label;
   const ticks = pw < 300 ? [0, 44, 88, 150] : [0, 15, 44, 88, 123, 150];
   for (const t of ticks) {
     ctx.textAlign = t === 0 ? 'left' : (t === 150 ? 'right' : 'center');
     ctx.fillText(String(t), xD(t), y0 + h + 13);
   }
-  ctx.font = '9.5px ' + CHART.sans; ctx.textAlign = 'center';
-  ctx.fillText('Reference Delay d (samples at 44.1 kHz)', x0 + w / 2, y0 + h + 27);
+  ctx.font = '11px ' + CHART.sans; ctx.textAlign = 'center';
+  ctx.fillText('Reference delay (samples)', x0 + w / 2, y0 + h + 27);
 }
 
 function drawAncCombined(id, cssW, cssH, isHero) {
@@ -5861,38 +5777,48 @@ function renderHeroOnly() {
   const titleEl = $('heroPlotTitle'), capEl = $('heroCaption');
 
   if (heroPlot === 'spec') {
-    titleEl.textContent = interfMode === 'twotone'
-      ? 'Mixture Spectrum (' + m.f + ' + ' + (m.f2 || 1000) + ' Hz Two-Tone, SNR ' + sim.config.snr + ' dB)'
-      : 'Mixture Spectrum (' + m.f + ' Hz Tone, SNR ' + sim.config.snr + ' dB)';
-    setLegend('heroLegend', [['line', '#d97706', 'Noisy input'], ['dash', '#2563eb', 'LTI filtered'], ['dashdot', ancCol, 'Simulated ANC'], ['dotline', '#6b7280', 'Clean speech']]);
-    drawSpectrumOn('cHero', 780, height, true);
-    capEl.textContent = 'Periodic-Hann Welch RMS spectrum (N=8192). Click or drag across the plot to move the frequency probe.';
+    const comparePair = presenterMode && $('listenB').dataset.track === 'lti';
+    const tones = interfMode === 'twotone' ? m.f + ' + ' + m.f2 : m.f;
+    titleEl.textContent = 'Spectrum · ' + tones + ' Hz';
+    const traces = [['line', '#d97706', comparePair ? 'A · Noisy input' : 'Noisy input'],
+                    ['dash', '#2563eb', comparePair ? 'B · Filtered output' : 'LTI filtered']];
+    if (!comparePair) traces.push(['dashdot', ancCol, 'Simulated ANC'], ['dotline', '#6b7280', 'Clean speech']);
+    setLegend('heroLegend', traces);
+    drawSpectrumOn('cHero', 780, height, true, comparePair);
+    capEl.textContent = presenterMode
+      ? 'Drag across the spectrum to probe a frequency. The shaded region highlights the speech band.'
+      : 'Periodic-Hann Welch RMS spectrum (N=8192, SNR ' + sim.config.snr + ' dB). Drag to move the frequency probe.';
   } else if (heroPlot === 'voice') {
     titleEl.textContent = trial === '60hz'
-      ? 'Speech Preservation Under High-Pass Filter (fc = ' + sim.config.fc + ' Hz)'
-      : 'Speech Loss Under Fixed 500 Hz Notch (Q = ' + sim.config.q + ')';
-    setLegend('heroLegend', [['dotline', '#6b7280', 'Clean speech'], ['line', '#2563eb', 'LTI on speech'], ['box', '#ad2345', 'Speech energy removed'], ['dash', '#6b35c4', '|H(e^j\u03a9)| (right)']]);
+      ? 'Speech · ' + sim.config.fc + ' Hz high-pass'
+      : 'Speech · 500 Hz notch';
+    const speechPair = $('listenB').dataset.track === 'ltiSpeech';
+    setLegend('heroLegend', [
+      ['dotline', '#6b7280', speechPair ? 'A · Clean speech' : 'Clean speech'],
+      ['line', '#2563eb', speechPair ? 'B · Filtered speech' : 'Filtered speech'],
+      ['box', '#ad2345', 'Speech removed'], ['dash', '#6b35c4', 'Filter gain (right)']
+    ]);
     drawVoiceImpactOn('cHero', 780, height, true);
-    capEl.textContent = 'Shaded regions show speech magnitude attenuated by the filter (' + (m.specNrmse !== null ? (m.specNrmse * 100).toFixed(2) + '% spectral NRMSE' : 'unavailable on short clip') + ').';
+    capEl.textContent = 'The pink area shows where the filter attenuates speech. The purple line shows its frequency response.';
   } else if (heroPlot === 'anc') {
     titleEl.textContent = interfMode === 'twotone'
       ? 'Two-Tone ANC Comb Limit: ' + m.f + ' Hz + ' + (m.f2 || 1000) + ' Hz (d = ' + m.d + ' smp)'
-      : 'Simulated ANC: Complex Phasor & Delay Sensitivity (' + m.f + ' Hz)';
+      : 'Reference phase · ' + m.f + ' Hz';
     setLegend('heroLegend', [
       ['line', '#d97706', 'Noise N = 1'],
-      ['line', '#2563eb', interfMode === 'twotone' ? m.f + ' Hz ref' : 'Delayed Ref R'],
+      ['line', '#2563eb', interfMode === 'twotone' ? m.f + ' Hz ref' : 'Delayed reference R'],
       ['line', ancCol, 'Residual E = N \u2212 R'],
-      ...(interfMode === 'twotone' ? [['dash', '#0b6e78', (m.f2 || 1000) + ' Hz comb curve']] : [['line', '#e11d48', 'Break-even (|E|/|N| = 1)']])
+      ...(interfMode === 'twotone' ? [['dash', '#0b6e78', (m.f2 || 1000) + ' Hz comb curve']] : [['line', '#e11d48', 'Break-even · 1×']])
     ]);
     drawAncCombined('cHero', 780, height, true);
-    capEl.textContent = 'Drag directly across the delay curve to sweep d. Break-even rays follow \u00b1arccos((1+\u03b5)/2) dynamically.';
+    capEl.textContent = 'Drag along the delay curve. Below 1×, ANC reduces the tone. Above 1×, it amplifies it.';
   } else if (heroPlot === 'phase') {
-    titleEl.textContent = 'Causal vs. Zero-Phase (filtfilt) Speech Waveform Proof';
+    titleEl.textContent = 'Causal vs. zero-phase speech';
     setLegend('heroLegend', [['dotline', '#64748b', 'Clean speech'], ['line', '#059669', 'Zero-phase filtfilt (|H|\u00b2)'], ['line', '#2563eb', '1-pass causal (H)'], ['dash', '#b45309', '2-pass causal (H\u00b2)']]);
     drawZeroPhaseCompareOn('cHero', 780, height);
     capEl.textContent = 'Compare H\u00b2 and |H|\u00b2 with matched interior magnitude; one-pass H provides context. Offline forward-backward filtering has finite-clip boundary effects.';
   } else {
-    titleEl.textContent = 'Time-Domain Waveform (40 ms Window' + (freezeWave ? ' \u00b7 Frozen' : ' \u00b7 Follows Playhead') + ')';
+    titleEl.textContent = 'Waveform · 40 ms' + (freezeWave ? ' · Frozen' : '');
     setLegend('heroLegend', [['line', '#d97706', 'Noisy'], ['dotline', '#6b7280', 'Clean'], ['dash', '#2563eb', 'LTI'], ['dashdot', ancCol, 'ANC']]);
     drawWaveOn('cHero', 780, height);
     capEl.textContent = 'Waveform window tracks the shared playback seek position; toggle Freeze waveform to inspect a fixed syllable.';
@@ -5901,6 +5827,7 @@ function renderHeroOnly() {
 
 /* System Lens owns its plot, equation and probe geometry independently of Lab tools. */
 function renderInspector(probeOnly = false) {
+  if (presenterMode) return;
   if (!sim) return;
   inspectorFreqBox = null;
   zPlaneHitGeom = null;
@@ -6384,12 +6311,25 @@ document.addEventListener('keydown', e => {
   canvas.addEventListener('pointerleave', () => { if (!dragTarget) canvas.style.cursor = ''; });
 })();
 
+const phoneLayout = window.matchMedia('(max-width: 760px)');
+function positionResult() {
+  if (phoneLayout.matches) document.querySelector('.stage-controls').before($('heroStat'));
+  else document.querySelector('.stage-primary').prepend($('heroStat'));
+}
+phoneLayout.addEventListener('change', positionResult);
+positionResult();
+
 /* Fullscreen + responsive redraw */
 const fsBtn = $('fullScreen');
 fsBtn.hidden = !document.fullscreenEnabled;
 document.addEventListener('fullscreenchange', () => {
-  fsBtn.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+  fsBtn.title = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+  fsBtn.setAttribute('aria-label', fsBtn.title);
 });
+const chartObserver = new ResizeObserver(() => {
+  if (presenterMode && window.innerWidth >= 1020) renderHeroOnly();
+});
+chartObserver.observe($('chartArea'));
 let resizeTimer;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
@@ -6410,7 +6350,6 @@ Object.assign(window, {
 });
 
 applyPreset('60_hpf');
-togglePresenterMode(true);
 })();
 
 </script>

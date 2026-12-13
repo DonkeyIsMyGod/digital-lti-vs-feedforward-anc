@@ -37,12 +37,8 @@ module anc_comb_fir (
     reg signed [31:0] delay_ram [0:255];
     reg [7:0] wr_ptr;
 
-    // Reset/clear initialization counter so RAM starts cleanly at 0
-    integer k;
-    initial begin
-        for (k = 0; k < 256; k = k + 1)
-            delay_ram[k] = 32'sd0;
-    end
+    // Only accept taps written since the most recent reset or clear.
+    reg [7:0] history_count;
 
     // Clamp delay to 0..150 matching the analytical & software sweep
     wire [7:0] d_clamped = (delay_d > 8'd150) ? 8'd150 : delay_d;
@@ -83,6 +79,7 @@ module anc_comb_fir (
 
     always @(posedge clk) begin
         if (!rst_n || clr) begin
+            history_count <= 8'd0;
             wr_ptr    <= 8'd0;
             s1_valid  <= 1'b0;
             s1_x      <= 32'sd0;
@@ -96,7 +93,14 @@ module anc_comb_fir (
             if (in_valid) begin
                 delay_ram[wr_ptr] <= ref_in;
                 s1_x              <= x_in;
-                s1_ref_d          <= (d_clamped == 8'd0) ? ref_in : delay_ram[rd_ptr];
+                if (history_count < 8'd150)
+                    history_count <= history_count + 8'd1;
+                if (d_clamped == 0)
+                    s1_ref_d <= ref_in;
+                else if (d_clamped <= history_count)
+                    s1_ref_d <= delay_ram[rd_ptr];
+                else
+                    s1_ref_d <= 32'sd0;
                 s1_gain           <= gain_q14;
                 wr_ptr            <= wr_ptr + 8'd1;
             end

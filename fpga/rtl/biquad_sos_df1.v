@@ -11,7 +11,7 @@
 //   - Coefficients b0..neg_a2   : signed 32-bit Q3.29  ([-4.0, 4.0 - 2^-29])
 //   - Accumulator               : signed 68-bit Q8.60  (4 guard bits, zero overflow)
 //
-// Latency: 6 clock cycles from in_valid pulse to out_valid pulse (time-multiplexed
+// Latency: 8 clock cycles from in_valid pulse to out_valid pulse (time-multiplexed
 // single 32x32 signed MAC mapped to Artix-7 DSP48E1 slices).
 // =============================================================================
 module biquad_sos_df1 (
@@ -30,20 +30,22 @@ module biquad_sos_df1 (
     output wire               busy
 );
 
-    localparam [2:0]
-        S_IDLE = 3'd0,
-        S_B0   = 3'd1,
-        S_B1   = 3'd2,
-        S_B2   = 3'd3,
-        S_A1   = 3'd4,
-        S_A2   = 3'd5,
-        S_DONE = 3'd6;
+    localparam [3:0]
+        S_IDLE = 4'd0,
+        S_B0   = 4'd1,
+        S_B1   = 4'd2,
+        S_B2   = 4'd3,
+        S_A1   = 4'd4,
+        S_A2   = 4'd5,
+        S_DRAIN = 4'd6,
+        S_LAST  = 4'd7,
+        S_DONE  = 4'd8;
 
     localparam signed [67:0] ROUND_BIAS = 68'sd268435456; // 1 << 28 (half LSB for >>> 29)
     localparam signed [38:0] Q31_MAX_EXT = 39'sd2147483647;
     localparam signed [38:0] Q31_MIN_EXT = -39'sd2147483648;
 
-    reg [2:0] state;
+    reg [3:0] state;
     reg signed [31:0] x0_reg;
     reg signed [31:0] x1, x2;
     reg signed [31:0] y1, y2;
@@ -51,7 +53,15 @@ module biquad_sos_df1 (
 
     reg signed [31:0] mac_a;
     reg signed [31:0] mac_b;
-    wire signed [63:0] mac_prod;
+    reg signed [31:0] operand_a, operand_b;
+    reg signed [63:0] mac_prod;
+    // Isolate the operand mux, multiply, and 68-bit add in separate cycles.
+    // The first two cycles of each SOS operation fill these registers.
+    always @(posedge clk) begin
+        operand_a <= mac_a;
+        operand_b <= mac_b;
+        mac_prod <= operand_a * operand_b;
+    end
 
     assign busy = (state != S_IDLE);
 
@@ -66,8 +76,6 @@ module biquad_sos_df1 (
             default: begin mac_a = 32'sd0; mac_b = 32'sd0; end
         endcase
     end
-
-    assign mac_prod = mac_a * mac_b;
 
     // Rounding and saturation combinational path for S_DONE
     wire signed [67:0] acc_rounded = acc + ROUND_BIAS;
@@ -115,16 +123,10 @@ module biquad_sos_df1 (
                         state  <= S_B0;
                     end
                 end
-                S_B0: begin
-                    acc   <= mac_prod_ext;
-                    state <= S_B1;
-                end
-                S_B1: begin
-                    acc   <= acc + mac_prod_ext;
-                    state <= S_B2;
-                end
+                S_B0: state <= S_B1;
+                S_B1: state <= S_B2;
                 S_B2: begin
-                    acc   <= acc + mac_prod_ext;
+                    acc   <= mac_prod_ext; // b0 * x[n]
                     state <= S_A1;
                 end
                 S_A1: begin
@@ -133,6 +135,14 @@ module biquad_sos_df1 (
                 end
                 S_A2: begin
                     acc   <= acc + mac_prod_ext;
+                    state <= S_DRAIN;
+                end
+                S_DRAIN: begin
+                    acc   <= acc + mac_prod_ext;
+                    state <= S_LAST;
+                end
+                S_LAST: begin
+                    acc   <= acc + mac_prod_ext; // -a2 * y[n-2]
                     state <= S_DONE;
                 end
                 S_DONE: begin

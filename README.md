@@ -2,6 +2,8 @@
 
 Project by Kevin Tang comparing causal discrete-time LTI filtering (high-pass and IIR notch filters) against simulated feedforward Active Noise Cancellation (ANC) on speech corrupted by steady tonal interference at `Fs = 44.1 kHz` and `0 dB` steady-state SNR.
 
+[Open the interactive demo](https://donkeyismygod.github.io/digital-lti-vs-feedforward-anc/). Press **A** and **B** to compare matched-gain audio. Use the arrow keys to switch cases and **Esc** to stop. Try **520 Hz drift** in case 2, then play B and select **44 smp** in case 3. **Lab tools** opens the frequency probe, pole-zero plots, source controls and WAV exports.
+
 ## Deliverables
 
 - Live Interactive Web Audio DSP Demo: https://donkeyismygod.github.io/digital-lti-vs-feedforward-anc/ (also works completely offline by opening [index.html](./index.html))
@@ -18,7 +20,7 @@ Project by Kevin Tang comparing causal discrete-time LTI filtering (high-pass an
 | 500 Hz Feedforward ANC | `0.00%` speech distortion, amplifies past `d = 15` samples (`0.34 ms`), doubles noise (`2.0000x`, `-6.02 dB`) at `d = 44` samples (`1.0 ms`), `+16.48 dB` cap under `+15%` gain error |
 | Two-Tone Comb (`500 + 1000 Hz`, `d = 44`) | Simultaneously amplifies 500 Hz (`1.999987x`) while cancelling 1000 Hz (`0.014247x`), aggregate `1.414240x` |
 | Cross-Verification | `1.11e-15` max error vs. Euler theory across 1,208 ANC sweep points; `0` PCM sample difference between Python/SciPy and browser JS across all 55 matched-gain WAV exports |
-| Nexys A7 FPGA Fixed-Point (`Q1.31` / `Q3.29` / `Q2.14`) | Matches SciPy to `0.00 dB` (`+31.84 dB` 60 Hz HPF, `+4.19 dB` 520 Hz drift, `2.0000x` ANC `d=44`, `+16.48 dB` at `+15%` gain error); single-clock `100 MHz` RTL with `44,091.71 Hz` PDM mic CIC + 1-bit ΔΣ audio DAC |
+| Nexys A7 FPGA Fixed-Point (`Q1.31` / `Q3.29` / `Q2.14`) | Matches SciPy to `0.00 dB` (`+31.84 dB` 60 Hz HPF, `+4.19 dB` 520 Hz drift, `2.0000x` ANC `d=44`, `+16.48 dB` at `+15%` gain error); single-clock `100 MHz` RTL with `44.1 kHz` average PDM mic CIC + 1-bit ΔΣ audio DAC |
 
 ## Running Locally
 
@@ -37,5 +39,6 @@ For the **Digilent Nexys A7 FPGA** implementation (`fpga/`), verify golden vecto
 cd fpga
 python3 sim/verify_fixed_point.py
 iverilog -g2005 -o sim/tb_dsp_core.vvp rtl/*.v sim/tb_dsp_core.v && vvp sim/tb_dsp_core.vvp
+iverilog -g2005 -s tb_signal_chain -o sim/tb_signal_chain.vvp rtl/*.v sim/tb_signal_chain.v && vvp sim/tb_signal_chain.vvp
 vivado -mode batch -source vivado/build_nexys_a7.tcl
 ```

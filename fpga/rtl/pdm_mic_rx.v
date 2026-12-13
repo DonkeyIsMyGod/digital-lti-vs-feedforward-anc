@@ -3,11 +3,8 @@
 // pdm_mic_rx.v
 // 3rd-Order CIC Decimator + DC Blocker for Digilent Nexys A7 ADMP421 PDM Mic
 //
-// Clocking (exact lock to Fs = 44,091.71 Hz from 100 MHz system clock):
-//   - PDM clock M_CLK = 100 MHz / 36 = 2.7778 MHz (50% duty cycle, within ADMP421
-//     1.0 - 3.3 MHz spec).
-//   - Decimation ratio R = 63 -> Fs = 100 MHz / (36 * 63) = 44,091.71 Hz (-0.019%
-//     from 44.1 kHz, zero sample-rate jitter, single clock domain).
+// A fractional clock enable gives 44,100 samples/s on average from 100 MHz.
+// M_CLK toggles every 17 or 18 clocks. All logic uses the 100 MHz clock.
 //   - CIC order N = 3, differential delay M = 1 -> max gain = 63^3 = 250,047 (< 2^18).
 //   - 24-bit signed two's-complement wraparound integrators & combs guarantee exact
 //     CIC arithmetic without overflow distortion.
@@ -16,19 +13,21 @@ module pdm_mic_rx (
     input  wire               clk,         // 100 MHz
     input  wire               rst_n,       // Active-low synchronous reset
     input  wire               m_data,      // ADMP421 PDM data pin
-    output reg                m_clk,       // ADMP421 PDM clock (2.778 MHz)
+    output reg                m_clk,       // ADMP421 PDM clock (2.7783 MHz)
     output wire               m_lrsel,     // 0 = left channel (data valid on rising M_CLK)
-    output reg                sample_tick, // 1-cycle pulse at 44,091.71 Hz
+    output reg                sample_tick, // 1-cycle pulse at 44.1 kHz average
     output reg  signed [31:0] pcm_out      // Signed Q1.31 DC-blocked PCM
 );
 
-    localparam [5:0] HALF_DIV   = 6'd18; // 36 cycles per PDM bit
-    localparam [5:0] DECIM_R    = 6'd63; // 63 PDM bits per PCM sample (36*63 = 2268)
+    // 2 * 63 * 44100 / 100000000 = 27783 / 500000.
+    localparam [18:0] EDGE_STEP = 19'd27783;
+    localparam [18:0] EDGE_THRESHOLD = 19'd500000 - EDGE_STEP;
+    localparam [5:0] DECIM_R = 6'd63;
 
     assign m_lrsel = 1'b0;
 
     // 2-FF input synchronizer for asynchronous PDM microphone data
-    reg m_data_s1, m_data_s2;
+    (* ASYNC_REG = "TRUE" *) reg m_data_s1, m_data_s2;
     always @(posedge clk) begin
         if (!rst_n) begin
             m_data_s1 <= 1'b0;
@@ -40,7 +39,7 @@ module pdm_mic_rx (
     end
 
     // PDM clock generator & decimation counter
-    reg [5:0] clk_cnt;
+    reg [18:0] edge_phase;
     reg [5:0] dec_cnt;
     reg       pdm_sample_en;
 
@@ -63,9 +62,9 @@ module pdm_mic_rx (
 
     always @(posedge clk) begin
         if (!rst_n) begin
-            clk_cnt       <= 6'd0;
+            edge_phase    <= 19'd0;
             dec_cnt       <= 6'd0;
-            m_clk         <= 1'b0;
+            m_clk         <= 1'b1;
             pdm_sample_en <= 1'b0;
             sample_tick   <= 1'b0;
             int1          <= 24'sd0;
@@ -80,15 +79,14 @@ module pdm_mic_rx (
             pdm_sample_en <= 1'b0;
             sample_tick   <= 1'b0;
 
-            if (clk_cnt == HALF_DIV - 6'd1) begin
-                clk_cnt <= 6'd0;
-                m_clk   <= ~m_clk;
-                // Sample PDM data on falling edge of M_CLK (180 ns after rising edge,
-                // comfortably past ADMP421 t_DV <= 100 ns when m_lrsel = 0)
-                if (m_clk)
+            if (edge_phase >= EDGE_THRESHOLD) begin
+                edge_phase <= edge_phase - EDGE_THRESHOLD;
+                m_clk <= ~m_clk;
+                // LRSEL low selects rising-edge capture (Nexys A7 manual §14.2).
+                if (!m_clk)
                     pdm_sample_en <= 1'b1;
             end else begin
-                clk_cnt <= clk_cnt + 6'd1;
+                edge_phase <= edge_phase + EDGE_STEP;
             end
 
             if (pdm_sample_en) begin

@@ -61,9 +61,9 @@ module nexys_a7_dsp_top (
     // -------------------------------------------------------------------------
     // Reset & switch/button 2-FF input synchronizers
     // -------------------------------------------------------------------------
-    reg [1:0]  rst_sync;
-    reg [15:0] sw_s1, sw_s2;
-    reg [4:0]  btn_s1, btn_s2;
+    (* ASYNC_REG = "TRUE" *) reg [1:0] rst_sync = 2'b00;
+    (* ASYNC_REG = "TRUE" *) reg [15:0] sw_s1, sw_s2;
+    (* ASYNC_REG = "TRUE" *) reg [4:0] btn_s1, btn_s2;
 
     always @(posedge CLK100MHZ) begin
         rst_sync <= {rst_sync[0], CPU_RESETN};
@@ -108,10 +108,11 @@ module nexys_a7_dsp_top (
         end
     end
 
-    wire [7:0] active_delay = use_preset_d ? preset_d : sw_delay;
+    wire [7:0] active_delay = use_preset_d ? preset_d :
+                              (sw_delay > 8'd150 ? 8'd150 : sw_delay);
 
     // -------------------------------------------------------------------------
-    // 1. Onboard PDM Microphone -> 44,091.71 Hz signed Q1.31 PCM + sample_tick
+    // 1. Onboard PDM Microphone -> 44.1 kHz signed Q1.31 PCM + sample_tick
     // -------------------------------------------------------------------------
     wire               sample_tick;
     wire signed [31:0] mic_pcm;
@@ -211,7 +212,7 @@ module nexys_a7_dsp_top (
     pwm_audio_dac u_dac (
         .clk          (CLK100MHZ),
         .rst_n        (rst_n),
-        .mute         (1'b0),
+        .mute         (~rst_n),
         .sample_valid (dac_valid),
         .pcm_in       (dac_pcm),
         .aud_pwm      (AUD_PWM),
@@ -221,21 +222,25 @@ module nexys_a7_dsp_top (
     // -------------------------------------------------------------------------
     // 6. Live Peak VU Meter LEDs + 8-Digit 7-Segment Display
     // -------------------------------------------------------------------------
-    wire [30:0] abs_pcm = dac_pcm[31] ? (~dac_pcm[30:0] + 31'd1) : dac_pcm[30:0];
-    reg  [30:0] peak_hold;
+    wire [31:0] abs_pcm = dac_pcm[31] ? -dac_pcm : dac_pcm;
+    reg  [31:0] peak_hold;
     reg  [11:0] vu_bars;
-    reg         clip_flag;
+    // Stretch a near-full-scale sample to a visible quarter-second indication.
+    reg [13:0] clip_hold;
 
     always @(posedge CLK100MHZ) begin
         if (!rst_n) begin
-            peak_hold <= 31'd0;
-            clip_flag <= 1'b0;
+            peak_hold <= 32'd0;
+            clip_hold <= 14'd0;
         end else if (dac_valid) begin
             if (abs_pcm > peak_hold)
                 peak_hold <= abs_pcm;
             else
                 peak_hold <= peak_hold - (peak_hold >> 8); // Smooth VU decay
-            clip_flag <= (abs_pcm >= 31'h7C000000);
+            if (abs_pcm >= 32'h7C000000)
+                clip_hold <= 14'd11025;
+            else if (clip_hold != 0)
+                clip_hold <= clip_hold - 14'd1;
         end
     end
 
@@ -259,7 +264,7 @@ module nexys_a7_dsp_top (
     assign LED[12]   = (sys_mode != 2'b11); // Injected tone active
     assign LED[13]   = (sys_mode == 2'b01); // System 1 (LTI) active
     assign LED[14]   = (sys_mode == 2'b10); // System 2 (ANC) active
-    assign LED[15]   = clip_flag;           // Saturation/clip indicator
+    assign LED[15]   = (clip_hold != 0);           // Saturation/clip indicator
 
     wire [6:0] seg_bus;
     seven_seg_driver u_7seg (
